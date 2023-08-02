@@ -1,0 +1,12 @@
+name: KuchenCity
+version: ${version}
+api-version: '1.20'
+main: de.kuchengames.city.KuchenCityPlugin
+authors:
+  - LuciferMorningstarDev
+website: https://kuchengames.de
+
+depend:
+  - Vault
+
+load: POSTWORLD
