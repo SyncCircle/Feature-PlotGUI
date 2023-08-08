@@ -57,24 +57,30 @@ public class PlayerListener implements Listener {
         Player player = event.getPlayer();
 
         long now = new Date().getTime();
-        if (lastUpdate.containsKey(player.getUniqueId()) && now - lastUpdate.get(player.getUniqueId()) < 300) return;
+        if (lastUpdate.containsKey(player.getUniqueId()) && now - lastUpdate.get(player.getUniqueId()) < 50) return;
         lastUpdate.put(player.getUniqueId(), now);
 
         PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(player.getUniqueId());
 
         if (plotPlayer == null) return;
 
-        if (plotPlayer.getLocation().isPlotRoad()) {
-            if (player.isSneaking()) {
-                player.setWalkSpeed(this.plugin.getConfig().getInt("sneakSpeed") / 10);
-            } else {
-                int speed = player.getPersistentDataContainer().getOrDefault(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER, 2);
-                player.setWalkSpeed(speed / 10);
-            }
-        } else {
-            int speed = player.getPersistentDataContainer().getOrDefault(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER, 2);
-            player.setWalkSpeed(speed / 10);
+        int speed = player.getPersistentDataContainer()
+                .getOrDefault(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER, 2);
+
+        if (plotPlayer.getLocation().isPlotRoad() && player.isSneaking()) {
+            speed = this.plugin.getConfig().getInt("sneakSpeed");
         }
+
+        if (speed < 1) {
+            speed = 1;
+        }
+        if (speed > 10) {
+            speed = 10;
+        }
+
+        float speedToSet = Math.max(0.2f, 0.1f * speed);
+        if (player.getWalkSpeed() != speedToSet)
+            player.setWalkSpeed(speedToSet);
 
     }
 
