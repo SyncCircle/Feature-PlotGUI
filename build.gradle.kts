@@ -45,9 +45,7 @@ subprojects {
         mavenCentral()
         maven { url = uri("https://repo.papermc.io/repository/maven-public/") }
         maven { url = uri("https://jitpack.io") }
-        flatDir {
-            dirs("libs")
-        }
+        maven { url = uri("https://repo.papermc.io/repository/maven-public/") }
         mavenLocal()
     }
 

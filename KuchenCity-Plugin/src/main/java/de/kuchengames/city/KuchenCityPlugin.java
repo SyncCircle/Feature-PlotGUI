@@ -19,6 +19,7 @@
 
 package de.kuchengames.city;
 
+import de.kuchengames.city.listeners.PlayerListener;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -48,6 +49,8 @@ public class KuchenCityPlugin extends JavaPlugin {
         } catch (Exception e) {
             this.getLogger().warning("Cannot find Economy Vault Provider");
         }
+
+        Bukkit.getPluginManager().registerEvents(new PlayerListener(this), this);
 
         this.getLogger().info("City Plugin enabled.");
     }

@@ -8,5 +8,6 @@ website: https://kuchengames.de
 
 depend:
   - Vault
+  - PlotSquared
 
 load: POSTWORLD
