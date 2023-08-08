@@ -68,13 +68,11 @@ public class PlayerListener implements Listener {
             if (player.isSneaking()) {
                 player.setWalkSpeed(this.plugin.getConfig().getInt("sneakSpeed") / 10);
             } else {
-                int speed = player.getPersistentDataContainer().get(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER);
-                if (speed <= 9) speed = 2;
+                int speed = player.getPersistentDataContainer().getOrDefault(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER, 2);
                 player.setWalkSpeed(speed / 10);
             }
         } else {
-            int speed = player.getPersistentDataContainer().get(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER);
-            if (speed <= 9) speed = 2;
+            int speed = player.getPersistentDataContainer().getOrDefault(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER, 2);
             player.setWalkSpeed(speed / 10);
         }
 
