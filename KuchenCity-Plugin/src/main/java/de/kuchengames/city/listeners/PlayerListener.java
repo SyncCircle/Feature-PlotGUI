@@ -28,6 +28,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.Date;
 import java.util.HashMap;
@@ -64,23 +66,14 @@ public class PlayerListener implements Listener {
 
         if (plotPlayer == null) return;
 
-        int speed = player.getPersistentDataContainer()
-                .getOrDefault(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER, 2);
+        int speedLevelByCorechen = player.getPersistentDataContainer().getOrDefault(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER, 0);
 
         if (plotPlayer.getLocation().isPlotRoad() && player.isSneaking()) {
-            speed = this.plugin.getConfig().getInt("sneakSpeed");
+            player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, PotionEffect.INFINITE_DURATION, this.plugin.getConfig().getInt("sneakSpeed", 5)));
+        } else {
+            if (speedLevelByCorechen == 0)
+                player.removePotionEffect(PotionEffectType.SPEED);
         }
-
-        if (speed < 1) {
-            speed = 1;
-        }
-        if (speed > 10) {
-            speed = 10;
-        }
-
-        float speedToSet = Math.max(0.2f, 0.1f * speed);
-        if (player.getWalkSpeed() != speedToSet)
-            player.setWalkSpeed(speedToSet);
 
     }
 
