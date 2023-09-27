@@ -1,0 +1,30 @@
+config-version: 1 # DO NOT CHANGE
+
+menus:
+  plotgui:
+    title: '&7&lGrundstücke'
+    members:
+      title: '&6Mitglieder'
+      lore: 'Click to manage members on your plot.'
+      material: 'BOOK'
+      slot: 11
+    plots:
+      title: '&aGrundstücke'
+      lore: 'Click to manage your plot.'
+      material: 'ENDER_PEARL'
+      slot: 13
+    visit:
+      title: '&9Besuchen'
+      lore: 'Click to visit plot where you are a member'
+      material: 'FIREWORK_ROCKET'
+      slot: 15
+    create:
+      title: '&6Erstellen'
+      lore: 'Click to claim a plot.'
+      material: 'NETHER_STAR'
+      slot: 30
+    settings:
+      title: '&cEinstellung'
+      lore: 'Click to set flags, caps, etc.'
+      material: 'COMMAND_BLOCK'
+      slot: 32

@@ -19,12 +19,17 @@
 
 package de.kuchengames.city;
 
+import de.kuchengames.city.listeners.PlayerCommandPreprocessListener;
 import de.kuchengames.city.listeners.PlayerListener;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
 
 /**
  * KuchenCity; de.kuchengames.city:KuchenCityPlugin
@@ -38,9 +43,16 @@ public class KuchenCityPlugin extends JavaPlugin {
 
     private Economy economy;
 
+    private File messageConfigFile;
+
+    private FileConfiguration messageConfig;
+
     @Override
     public void onEnable() {
+
         this.saveDefaultConfig();
+        this.saveResource("messages.yml", true);
+        this.messageConfigFile = new File(this.getDataFolder(), "messages.yml");
         this.reload();
 
         try {
@@ -51,6 +63,7 @@ public class KuchenCityPlugin extends JavaPlugin {
         }
 
         Bukkit.getPluginManager().registerEvents(new PlayerListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new PlayerCommandPreprocessListener(this), this);
 
         this.getLogger().info("City Plugin enabled.");
     }
@@ -58,6 +71,7 @@ public class KuchenCityPlugin extends JavaPlugin {
     public boolean reload() {
         try {
             this.reloadConfig();
+            this.messageConfig = YamlConfiguration.loadConfiguration(this.messageConfigFile);
             return true;
         } catch (Exception e) {
             e.printStackTrace();
@@ -67,5 +81,9 @@ public class KuchenCityPlugin extends JavaPlugin {
 
     public Economy getEconomy() {
         return economy;
+    }
+
+    public FileConfiguration getMessageConfig() {
+        return messageConfig;
     }
 }
