@@ -19,6 +19,7 @@
 
 package de.kuchengames.city;
 
+import de.kuchengames.city.command.WallCommand;
 import de.kuchengames.city.listeners.PlayerCommandPreprocessListener;
 import de.kuchengames.city.listeners.PlayerListener;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -61,6 +62,8 @@ public class KuchenCityPlugin extends JavaPlugin {
         } catch (Exception e) {
             this.getLogger().warning("Cannot find Economy Vault Provider");
         }
+
+        getCommand("wall").setExecutor(new WallCommand(this));
 
         Bukkit.getPluginManager().registerEvents(new PlayerListener(this), this);
         Bukkit.getPluginManager().registerEvents(new PlayerCommandPreprocessListener(this), this);
