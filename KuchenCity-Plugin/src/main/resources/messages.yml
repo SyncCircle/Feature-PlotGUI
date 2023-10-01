@@ -1,2 +1,7 @@
 config-version: 1 # DO NOT CHANGE
 
+plotgui:
+  wall:
+    success: 'Plot wall changed to %wall%.'
+  border:
+    success: 'Plot border changed to %border%.'
