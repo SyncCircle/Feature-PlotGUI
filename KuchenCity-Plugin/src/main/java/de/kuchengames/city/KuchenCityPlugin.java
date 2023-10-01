@@ -45,15 +45,19 @@ public class KuchenCityPlugin extends JavaPlugin {
     private Economy economy;
 
     private File inventoryConfigFile;
+    private File messageConfigFile;
 
     private FileConfiguration inventoryConfig;
+    private FileConfiguration messagesConfig;
 
     @Override
     public void onEnable() {
 
         this.saveDefaultConfig();
         this.saveResource("inventories.yml", true);
+        this.saveResource("messages.yml", true);
         this.inventoryConfigFile = new File(this.getDataFolder(), "inventories.yml");
+        this.messageConfigFile = new File(this.getDataFolder(), "messages.yml");
         this.reload();
 
         try {
@@ -75,6 +79,7 @@ public class KuchenCityPlugin extends JavaPlugin {
         try {
             this.reloadConfig();
             this.inventoryConfig = YamlConfiguration.loadConfiguration(this.inventoryConfigFile);
+            this.messagesConfig = YamlConfiguration.loadConfiguration(this.messageConfigFile);
             return true;
         } catch (Exception e) {
             e.printStackTrace();
@@ -88,5 +93,9 @@ public class KuchenCityPlugin extends JavaPlugin {
 
     public FileConfiguration getInventoryConfig() {
         return inventoryConfig;
+    }
+
+    public FileConfiguration getMessagesConfig() {
+        return messagesConfig;
     }
 }
