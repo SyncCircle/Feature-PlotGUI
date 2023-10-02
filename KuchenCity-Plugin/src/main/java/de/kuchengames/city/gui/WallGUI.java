@@ -86,13 +86,17 @@ public class WallGUI extends Gui {
         }
 
         for(String item : this.plugin.getInventoryConfig().getStringList("menus.wall.items")) {
-            int slot = slots.remove(0);
-            Material material = Material.valueOf(item);
+            if(slots.isEmpty()) {
+                break;
+            }
+            String[] itemString = item.split(";");
+            Material material = Material.valueOf(itemString[0]);
 
             // Create a GUI item for the material with a click event.
             // You can customize the item's appearance and behavior here.
+            int slot = slots.remove(0);
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(material)
-                    .displayName(material.name())
+                    .displayName(itemString[1] + " §7(" + (this.player.hasPermission("city.wall." + material.name()) ? "§a✔" : "§c✘") + "§7)")
                     .lore(this.plugin.getInventoryConfig().getString("menus.wall.lore", "menus.wall.lore"))
                     .toItemStack()).asGuiItem(event -> {
                 // Handle the item click event, typically applying wall patterns to plots.
@@ -109,16 +113,20 @@ public class WallGUI extends Gui {
                 if(plot == null) {
                     return;
                 }
-                if(!plot.getOwners().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.wall.admin")) {
+                if(!plot.hasOwner()) {
+                    return;
+                }
+                if(!plot.getOwners().contains(this.player.getUniqueId()) && !plot.getTrusted().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.wall.admin")) {
                     return;
                 }
 
                 // Apply the wall pattern
                 Pattern pattern = ConfigurationUtil.BLOCK_BUCKET.parseString(material.name()).toPattern();
                 plot.getPlotModificationManager().setComponent("wall", pattern, plotPlayer, null);
+                this.player.closeInventory();
                 this.player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
                         + " "
-                        + this.plugin.getMessagesConfig().getString("plotgui.wall.success", "plotgui.wall.success").replace("%border%", material.name()));
+                        + this.plugin.getMessagesConfig().getString("menus.wall.success", "menus.wall.success").replace("%wall%", itemString[1]));
             }));
         }
     }

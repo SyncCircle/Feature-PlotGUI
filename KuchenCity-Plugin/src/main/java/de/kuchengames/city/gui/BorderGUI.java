@@ -31,6 +31,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -86,13 +87,17 @@ public class BorderGUI extends Gui {
         }
 
         for(String item : this.plugin.getInventoryConfig().getStringList("menus.border.items")) {
-            int slot = slots.remove(0);
-            Material material = Material.valueOf(item);
+            if(slots.isEmpty()) {
+                break;
+            }
+            String[] itemString = item.split(";");
+            Material material = Material.valueOf(itemString[0]);
 
             // Create a GUI item for the material with a click event.
             // You can customize the item's appearance and behavior here.
+            int slot = slots.remove(0);
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(material)
-                    .displayName(material.name())
+                    .displayName(itemString[1] + " §7(" + (this.player.hasPermission("city.border." + material.name()) ? "§a✔" : "§c✘") + "§7)")
                     .lore(this.plugin.getInventoryConfig().getString("menus.border.lore", "menus.border.lore"))
                     .toItemStack()).asGuiItem(event -> {
                 // Handle the item click event, typically applying border patterns to plots.
@@ -109,16 +114,20 @@ public class BorderGUI extends Gui {
                 if(plot == null) {
                     return;
                 }
-                if(!plot.getOwners().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.border.admin")) {
+                if(!plot.hasOwner()) {
+                    return;
+                }
+                if(!plot.getOwners().contains(this.player.getUniqueId()) && !plot.getTrusted().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.border.admin")) {
                     return;
                 }
 
                 // Apply the border pattern
                 Pattern pattern = ConfigurationUtil.BLOCK_BUCKET.parseString(material.name()).toPattern();
                 plot.getPlotModificationManager().setComponent("border", pattern, plotPlayer, null);
+                this.player.closeInventory();
                 this.player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
                         + " "
-                        + this.plugin.getMessagesConfig().getString("plotgui.border.success", "plotgui.border.success").replace("%border%", material.name()));
+                        + this.plugin.getMessagesConfig().getString("menus.border.success", "menus.border.success").replace("%border%", itemString[1]));
             }));
         }
     }
