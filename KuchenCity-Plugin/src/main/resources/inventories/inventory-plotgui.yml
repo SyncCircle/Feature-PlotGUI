@@ -9,7 +9,7 @@ menus:
       material: 'BOOK'
       slot: 11
     plots:
-      title: '&aPlots'
+      title: '&aPlot'
       lore: 'Click to manage your plot.'
       material: 'ENDER_PEARL'
       slot: 13
@@ -28,17 +28,34 @@ menus:
       lore: 'Click to set flags, caps, etc.'
       material: 'COMMAND_BLOCK'
       slot: 32
+  create:
+    title: '&6Create'
+    claim:
+      title: '&4Claim'
+      lore: 'Click to claim the plot.'
+      material: 'GRASS_BLOCK'
+      slot: 11
+    auto:
+      title: '&4Automatically'
+      lore: 'Click to claim automatically plot.'
+      material: 'NETHER_STAR'
+      slot: 13
+    plots:
+      title: '&bPlots'
+      lore: 'Plots available: %available_plots%'
+      material: 'WRITABLE_BOOK'
+      slot: 15
   wall:
     title: '&bWall'
-    lore: Left click to set.
+    lore: 'Left click to set.'
     items:
-      - DIRT
-      - GRASS_BLOCK
-      - SEA_LANTERN
+      - 'DIRT;Dreck'
+      - 'GRASS_BLOCK;Grassblock'
+      - 'SEA_LANTERN;Seelaterne'
   border:
     title: '&bBorder'
-    lore: Left click to set.
+    lore: 'Left click to set.'
     items:
-      - DIAMOND_BLOCK
-      - STONE_PICKAXE
-      - SNOW
+      - 'DIAMOND_BLOCK;Diamantblock'
+      - 'STONE_BRICKS;Steinziegel'
+      - 'SNOW;Schnee'

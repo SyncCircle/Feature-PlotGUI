@@ -34,7 +34,7 @@ public class PlotGUI extends Gui {
     private Player player;
 
     public PlotGUI(KuchenCityPlugin plugin, Player player) {
-        super(5, plugin.getMessageConfig().getString("menus.plotgui.title", "Grundstücke"), Collections.emptySet());
+        super(5, plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.title", "menus.plotgui.title"), Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;

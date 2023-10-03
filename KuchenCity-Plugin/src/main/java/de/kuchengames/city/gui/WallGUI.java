@@ -46,7 +46,7 @@ public class WallGUI extends Gui {
      * @param player The player for whom the GUI is displayed.
      */
     public WallGUI(KuchenCityPlugin plugin, Player player) {
-        super(6, plugin.getInventoryConfig().getString("menus.wall.title", "menus.wall.title"), Collections.emptySet());
+        super(6, plugin.getInventoryPlotGuiConfig().getString("menus.wall.title", "menus.wall.title"), Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;
@@ -85,7 +85,7 @@ public class WallGUI extends Gui {
             }
         }
 
-        for(String item : this.plugin.getInventoryConfig().getStringList("menus.wall.items")) {
+        for(String item : this.plugin.getInventoryPlotGuiConfig().getStringList("menus.wall.items")) {
             if(slots.isEmpty()) {
                 break;
             }
@@ -97,7 +97,7 @@ public class WallGUI extends Gui {
             int slot = slots.remove(0);
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(material)
                     .displayName(itemString[1] + " §7(" + (this.player.hasPermission("city.wall." + material.name()) ? "§a✔" : "§c✘") + "§7)")
-                    .lore(this.plugin.getInventoryConfig().getString("menus.wall.lore", "menus.wall.lore"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.wall.lore", "menus.wall.lore"))
                     .toItemStack()).asGuiItem(event -> {
                 // Handle the item click event, typically applying wall patterns to plots.
                 // You can customize the behavior based on your plugin's functionality.

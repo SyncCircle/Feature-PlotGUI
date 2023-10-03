@@ -31,7 +31,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -47,7 +46,7 @@ public class BorderGUI extends Gui {
      * @param player The player for whom the GUI is displayed.
      */
     public BorderGUI(KuchenCityPlugin plugin, Player player) {
-        super(6, plugin.getInventoryConfig().getString("menus.border.title", "menus.border.title"), Collections.emptySet());
+        super(6, plugin.getInventoryPlotGuiConfig().getString("menus.border.title", "menus.border.title"), Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;
@@ -86,7 +85,7 @@ public class BorderGUI extends Gui {
             }
         }
 
-        for(String item : this.plugin.getInventoryConfig().getStringList("menus.border.items")) {
+        for(String item : this.plugin.getInventoryPlotGuiConfig().getStringList("menus.border.items")) {
             if(slots.isEmpty()) {
                 break;
             }
@@ -98,7 +97,7 @@ public class BorderGUI extends Gui {
             int slot = slots.remove(0);
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(material)
                     .displayName(itemString[1] + " §7(" + (this.player.hasPermission("city.border." + material.name()) ? "§a✔" : "§c✘") + "§7)")
-                    .lore(this.plugin.getInventoryConfig().getString("menus.border.lore", "menus.border.lore"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.lore", "menus.border.lore"))
                     .toItemStack()).asGuiItem(event -> {
                 // Handle the item click event, typically applying border patterns to plots.
                 // You can customize the behavior based on your plugin's functionality.

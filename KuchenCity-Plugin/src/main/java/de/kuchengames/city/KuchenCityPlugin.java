@@ -19,6 +19,7 @@
 
 package de.kuchengames.city;
 
+import de.kuchengames.city.command.BorderCommand;
 import de.kuchengames.city.command.WallCommand;
 import de.kuchengames.city.listeners.PlayerCommandPreprocessListener;
 import de.kuchengames.city.listeners.PlayerListener;
@@ -44,19 +45,19 @@ public class KuchenCityPlugin extends JavaPlugin {
 
     private Economy economy;
 
-    private File inventoryConfigFile;
+    private File inventoryPlotGuiConfigFile;
     private File messageConfigFile;
 
-    private FileConfiguration inventoryConfig;
+    private FileConfiguration inventoryPlotGuiConfig;
     private FileConfiguration messagesConfig;
 
     @Override
     public void onEnable() {
 
         this.saveDefaultConfig();
-        this.saveResource("inventories.yml", true);
+        this.saveResource("inventories/inventory-plotgui.yml", true);
         this.saveResource("messages.yml", true);
-        this.inventoryConfigFile = new File(this.getDataFolder(), "inventories.yml");
+        this.inventoryPlotGuiConfigFile = new File(this.getDataFolder(), "inventories/inventory-plotgui.yml");
         this.messageConfigFile = new File(this.getDataFolder(), "messages.yml");
         this.reload();
 
@@ -67,6 +68,7 @@ public class KuchenCityPlugin extends JavaPlugin {
             this.getLogger().warning("Cannot find Economy Vault Provider");
         }
 
+        getCommand("border").setExecutor(new BorderCommand(this));
         getCommand("wall").setExecutor(new WallCommand(this));
 
         Bukkit.getPluginManager().registerEvents(new PlayerListener(this), this);
@@ -78,7 +80,7 @@ public class KuchenCityPlugin extends JavaPlugin {
     public boolean reload() {
         try {
             this.reloadConfig();
-            this.inventoryConfig = YamlConfiguration.loadConfiguration(this.inventoryConfigFile);
+            this.inventoryPlotGuiConfig = YamlConfiguration.loadConfiguration(this.inventoryPlotGuiConfigFile);
             this.messagesConfig = YamlConfiguration.loadConfiguration(this.messageConfigFile);
             return true;
         } catch (Exception e) {
@@ -91,8 +93,8 @@ public class KuchenCityPlugin extends JavaPlugin {
         return economy;
     }
 
-    public FileConfiguration getInventoryConfig() {
-        return inventoryConfig;
+    public FileConfiguration getInventoryPlotGuiConfig() {
+        return inventoryPlotGuiConfig;
     }
 
     public FileConfiguration getMessagesConfig() {
