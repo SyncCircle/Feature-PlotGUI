@@ -60,6 +60,11 @@ public class PlotGUI extends Gui {
         this.setItem(this.plugin.getMessageConfig().getInt("menus.plotgui.visit.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getMessageConfig().getString("menus.plotgui.visit.material"))).displayName(this.plugin.getMessageConfig().getString("menus.plotgui.visit.title")).lore(this.plugin.getMessageConfig().getString("menus.plotgui.visit.lore")).toItemStack()).asGuiItem());
         this.setItem(this.plugin.getMessageConfig().getInt("menus.plotgui.create.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getMessageConfig().getString("menus.plotgui.create.material"))).displayName(this.plugin.getMessageConfig().getString("menus.plotgui.create.title")).lore(this.plugin.getMessageConfig().getString("menus.plotgui.create.lore")).toItemStack()).asGuiItem());
         this.setItem(this.plugin.getMessageConfig().getInt("menus.plotgui.settings.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getMessageConfig().getString("menus.plotgui.settings.material"))).displayName(this.plugin.getMessageConfig().getString("menus.plotgui.settings.title")).lore(this.plugin.getMessageConfig().getString("menus.plotgui.settings.lore")).toItemStack()).asGuiItem());
+        this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.create.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.material")))
+                .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.title"))
+                .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.lore"))
+                .toItemStack()).asGuiItem(event -> {
+            new PlotCreateGUI(this.plugin, this.player).show();
     }
 
     public void show() {

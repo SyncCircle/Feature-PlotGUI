@@ -1,7 +1,10 @@
 config-version: 1 # DO NOT CHANGE
 
-plotgui:
+menus:
   wall:
-    success: 'Plot wall changed to %wall%.'
+    success: '&7Plot wall changed to %wall%.'
   border:
-    success: 'Plot border changed to %border%.'
+    success: '&7Plot border changed to %border%.'
+  create:
+    has_owner: '&7This plot already has an owner.'
+    plot_limit: '&7You cannot take any more plots.'
