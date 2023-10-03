@@ -33,6 +33,12 @@ public class PlotGUI extends Gui {
 
     private Player player;
 
+    /**
+     * Creates a new instance of WallGUI for change the plot wall.
+     *
+     * @param plugin The main plugin.
+     * @param player The player for whom the GUI is displayed.
+     */
     public PlotGUI(KuchenCityPlugin plugin, Player player) {
         super(5, plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.title", "menus.plotgui.title"), Collections.emptySet());
         this.disableAllInteractions();
@@ -40,6 +46,9 @@ public class PlotGUI extends Gui {
         this.plugin = plugin;
         this.player = player;
 
+        // Set up the GUI layout with filler items.
+        // You can customize the layout based on your plugin's design.
+        // It includes border and filler items.
         this.getFiller().fillBorder(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
         this.getFiller().fill(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
         this.setItem(1, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
@@ -54,17 +63,39 @@ public class PlotGUI extends Gui {
         this.build();
     }
 
+    /**
+     * Builds the contents of the WallGUI based on the plugin's configuration.
+     */
     private void build() {
-        this.setItem(this.plugin.getMessageConfig().getInt("menus.plotgui.members.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getMessageConfig().getString("menus.plotgui.members.material"))).displayName(this.plugin.getMessageConfig().getString("menus.plotgui.members.title")).lore(this.plugin.getMessageConfig().getString("menus.plotgui.members.lore")).toItemStack()).asGuiItem());
-        this.setItem(this.plugin.getMessageConfig().getInt("menus.plotgui.plots.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getMessageConfig().getString("menus.plotgui.plots.material"))).displayName(this.plugin.getMessageConfig().getString("menus.plotgui.plots.title")).lore(this.plugin.getMessageConfig().getString("menus.plotgui.plots.lore")).toItemStack()).asGuiItem());
-        this.setItem(this.plugin.getMessageConfig().getInt("menus.plotgui.visit.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getMessageConfig().getString("menus.plotgui.visit.material"))).displayName(this.plugin.getMessageConfig().getString("menus.plotgui.visit.title")).lore(this.plugin.getMessageConfig().getString("menus.plotgui.visit.lore")).toItemStack()).asGuiItem());
-        this.setItem(this.plugin.getMessageConfig().getInt("menus.plotgui.create.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getMessageConfig().getString("menus.plotgui.create.material"))).displayName(this.plugin.getMessageConfig().getString("menus.plotgui.create.title")).lore(this.plugin.getMessageConfig().getString("menus.plotgui.create.lore")).toItemStack()).asGuiItem());
-        this.setItem(this.plugin.getMessageConfig().getInt("menus.plotgui.settings.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getMessageConfig().getString("menus.plotgui.settings.material"))).displayName(this.plugin.getMessageConfig().getString("menus.plotgui.settings.title")).lore(this.plugin.getMessageConfig().getString("menus.plotgui.settings.lore")).toItemStack()).asGuiItem());
+        // Set item for the 'Members' option.
+        this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.members.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.material")))
+                .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.title"))
+                .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.lore"))
+                .toItemStack()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player).show()));
+
+        // Set item for the 'Plots' option.
+        this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.plots.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.material")))
+                .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.title"))
+                .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.lore"))
+                .toItemStack()).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player).show()));
+
+        // Set item for the 'Visit' option.
+        this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.visit.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.material")))
+                .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.title"))
+                .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.lore"))
+                .toItemStack()).asGuiItem(event -> new PlotVisitGUI(this.plugin, this.player).show()));
+
+        // Set item for the 'Create' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.create.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.material")))
-                .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.title"))
-                .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.lore"))
-                .toItemStack()).asGuiItem(event -> {
-            new PlotCreateGUI(this.plugin, this.player).show();
+                .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.title", "menus.plotgui.create.title"))
+                .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.lore", "menus.plotgui.create.lore"))
+                .toItemStack()).asGuiItem(event -> new PlotCreateGUI(this.plugin, this.player).show()));
+
+        // Set item for the 'Settings' option.
+        this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.settings.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.material")))
+                .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.title"))
+                .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.lore"))
+                .toItemStack()).asGuiItem(event -> new PlotSettingsGUI(this.plugin, this.player)));
     }
 
     public void show() {

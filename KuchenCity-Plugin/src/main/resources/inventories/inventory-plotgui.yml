@@ -9,8 +9,8 @@ menus:
       material: 'BOOK'
       slot: 11
     plots:
-      title: '&aPlot'
-      lore: 'Click to manage your plot.'
+      title: '&aPlots'
+      lore: 'Click to manage your plots.'
       material: 'ENDER_PEARL'
       slot: 13
     visit:
@@ -28,6 +28,12 @@ menus:
       lore: 'Click to set flags, caps, etc.'
       material: 'COMMAND_BLOCK'
       slot: 32
+  members:
+    title: '&6Members'
+  plots:
+    title: '&aPlots'
+  visit:
+    title: '&9Visit'
   create:
     title: '&6Create'
     claim:
@@ -45,6 +51,8 @@ menus:
       lore: 'Plots available: %available_plots%'
       material: 'WRITABLE_BOOK'
       slot: 15
+  settings:
+    title: '&cSettings'
   wall:
     title: '&bWall'
     lore: 'Left click to set.'
