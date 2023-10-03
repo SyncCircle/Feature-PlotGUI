@@ -31,22 +31,38 @@ public class WallCommand implements CommandExecutor {
 
     private KuchenCityPlugin plugin;
 
+    /**
+     * Creates a new instance of WallCommand.
+     *
+     * @param plugin The main plugin to which this command belongs.
+     */
     public WallCommand(KuchenCityPlugin plugin) {
         this.plugin = plugin;
     }
 
+    /**
+     * Executes the "/wall" command to open a specific graphical user interface (GUI).
+     *
+     * @param sender  The command sender (usually a player).
+     * @param command The executed command.
+     * @param label   The command label.
+     * @param args    The command arguments.
+     * @return True if the command was executed successfully, otherwise false.
+     */
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if(!(sender instanceof Player player)) {
+        if (!(sender instanceof Player player)) {
             return true;
         }
 
-        if(!player.hasPermission("city.command.wall")) {
-            player.sendMessage(this.plugin.getConfig().getString("plugin_prefix") + "§cDazu hast du keine Rechte!");
+        // Check if the player has permission to use the "/wall" command.
+        if (!player.hasPermission("city.command.wall")) {
+            player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + " §cDazu hast du keine Rechte!");
             return true;
         }
 
-        new WallGUI(this.plugin, player);
+        // Open the Wall GUI for the player.
+        new WallGUI(this.plugin, player).show();
 
         return true;
     }
