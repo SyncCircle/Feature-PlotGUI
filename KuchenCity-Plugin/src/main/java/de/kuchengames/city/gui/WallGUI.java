@@ -140,9 +140,17 @@ public class WallGUI extends Gui {
                     return;
                 }
                 if(!plot.hasOwner()) {
+                    this.player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
+                            + " "
+                            + this.plugin.getMessagesConfig().getString("menus.wall.has_not_owner", "menus.wall.has_not_owner"));
+                    this.player.closeInventory();
                     return;
                 }
                 if(!plot.getOwners().contains(this.player.getUniqueId()) && !plot.getTrusted().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.wall.admin")) {
+                    this.player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
+                            + " "
+                            + this.plugin.getMessagesConfig().getString("menus.wall.no_permission", "menus.wall.no_permission"));
+                    this.player.closeInventory();
                     return;
                 }
 

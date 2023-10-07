@@ -3,8 +3,12 @@ config-version: 1 # DO NOT CHANGE
 menus:
   wall:
     success: '&7Plot wall changed to %wall%.'
+    has_not_owner: '&7This plot has no owners.'
+    no_permission: 'You have no permission to edit the wall.'
   border:
     success: '&7Plot border changed to %border%.'
+    has_not_owner: '&7This plot has no owners.'
+    no_permission: 'You have no permission to edit the border.'
   create:
     has_owner: '&7This plot already has an owner.'
     plot_limit: '&7You cannot take any more plots.'

@@ -140,9 +140,17 @@ public class BorderGUI extends Gui {
                     return;
                 }
                 if(!plot.hasOwner()) {
+                    this.player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
+                            + " "
+                            + this.plugin.getMessagesConfig().getString("menus.border.has_not_owner", "menus.border.has_not_owner"));
+                    this.player.closeInventory();
                     return;
                 }
                 if(!plot.getOwners().contains(this.player.getUniqueId()) && !plot.getTrusted().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.border.admin")) {
+                    this.player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
+                            + " "
+                            + this.plugin.getMessagesConfig().getString("menus.border.no_permission", "menus.border.no_permission"));
+                    this.player.closeInventory();
                     return;
                 }
 
