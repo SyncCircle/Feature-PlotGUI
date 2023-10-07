@@ -39,14 +39,16 @@ public class BorderGUI extends Gui {
 
     private Player player;
 
+
     /**
      * Creates a new instance of BorderGUI for change the plot border.
      *
      * @param plugin The main plugin.
      * @param player The player for whom the GUI is displayed.
+     * @param page The number of page.
      */
-    public BorderGUI(KuchenCityPlugin plugin, Player player) {
-        super(6, plugin.getInventoryPlotGuiConfig().getString("menus.border.title", "menus.border.title"), Collections.emptySet());
+    public BorderGUI(KuchenCityPlugin plugin, Player player, int page) {
+        super(6, plugin.getInventoryPlotGuiConfig().getString("menus.border.title", "menus.border.title") + " §8- §7" + page, Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;
@@ -66,13 +68,13 @@ public class BorderGUI extends Gui {
         this.setItem(46, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
         this.setItem(52, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
 
-        this.build();
+        this.build(page);
     }
 
     /**
      * Builds the contents of the BorderGUI based on the plugin's configuration.
      */
-    private void build() {
+    private void build(int page) {
         List<Integer> slots = new ArrayList<>();
 
         // List all usable slots.
@@ -85,12 +87,36 @@ public class BorderGUI extends Gui {
             }
         }
 
-        for(String item : this.plugin.getInventoryPlotGuiConfig().getStringList("menus.border.items")) {
+        List<String> items = this.plugin.getInventoryPlotGuiConfig().getStringList("menus.border.items");
+        // Check and delete items from page-1.
+        if(page != 1) {
+            for(int i = 0; i < 28 * (page -1); i++) {
+                items.remove(0);
+            }
+        }
+
+        // Sets the button for the next page.
+        if(items.size() > 28) {
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.border.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.next_page.material").toUpperCase()))
+                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.next_page.title", "menus.border.next_page.title"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.next_page.lore", "menus.border.next_page.lore"))
+                    .toItemStack()).asGuiItem(event -> new BorderGUI(this.plugin, this.player, page +1).show()));
+        }
+        // Sets the button for the previous page.
+        if(page >= 2) {
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.border.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.back_page.material").toUpperCase()))
+                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.back_page.title", "menus.border.back_page.title"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.back_page.lore", "menus.border.back_page.lore"))
+                    .toItemStack()).asGuiItem(event -> new BorderGUI(this.plugin, this.player, page -1).show()));
+        }
+
+        // Set all items in the inventory.
+        for(String item : items) {
             if(slots.isEmpty()) {
                 break;
             }
             String[] itemString = item.split(";");
-            Material material = Material.valueOf(itemString[0]);
+            Material material = Material.valueOf(itemString[0].toUpperCase());
 
             // Create a GUI item for the material with a click event.
             // You can customize the item's appearance and behavior here.

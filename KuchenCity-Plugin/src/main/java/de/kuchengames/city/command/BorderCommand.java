@@ -62,7 +62,7 @@ public class BorderCommand implements CommandExecutor {
         }
 
         // Open the Border GUI for the player.
-        new BorderGUI(this.plugin, player).show();
+        new BorderGUI(this.plugin, player, 1).show();
 
         return true;
     }

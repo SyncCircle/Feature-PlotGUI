@@ -62,7 +62,7 @@ public class WallCommand implements CommandExecutor {
         }
 
         // Open the Wall GUI for the player.
-        new WallGUI(this.plugin, player).show();
+        new WallGUI(this.plugin, player, 1).show();
 
         return true;
     }

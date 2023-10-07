@@ -56,6 +56,16 @@ menus:
   wall:
     title: '&bWall'
     lore: 'Left click to set.'
+    next_page:
+      title: '&6Next Page'
+      lore: 'Click to go to the next page.'
+      material: 'ARROW'
+      slot: 50
+    back_page:
+      title: '&6Back Page'
+      lore: 'Click to go to the back page.'
+      material: 'ARROW'
+      slot: 48
     items:
       - 'DIRT;Dreck'
       - 'GRASS_BLOCK;Grassblock'
@@ -63,7 +73,18 @@ menus:
   border:
     title: '&bBorder'
     lore: 'Left click to set.'
+    next_page:
+      title: '&6Next Page'
+      lore: 'Click to go to the next page.'
+      material: 'ARROW'
+      slot: 50
+    back_page:
+      title: '&6Back Page'
+      lore: 'Click to go to the back page.'
+      material: 'ARROW'
+      slot: 48
     items:
       - 'DIAMOND_BLOCK;Diamantblock'
       - 'STONE_BRICKS;Steinziegel'
       - 'SNOW;Schnee'
+      - 'OAK_LOG;Eichenstamm'
