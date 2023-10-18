@@ -119,6 +119,10 @@ public class PlotCreateGUI extends Gui {
                 .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.title", "menus.create.plots.title"))
                 .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.lore", "menus.create.plots.lore").replace("%available_plots%", String.valueOf(PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getAllowedPlots() - PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getPlotCount())))
                 .toItemStack()).asGuiItem());
+        this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.material").toUpperCase()))
+                .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.title", "menus.create.back_page.title"))
+                .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.lore", "menus.create.back_page.lore"))
+                .toItemStack()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
     }
 
     public void show() {
