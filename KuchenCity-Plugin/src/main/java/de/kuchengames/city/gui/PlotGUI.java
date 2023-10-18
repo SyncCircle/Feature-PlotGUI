@@ -71,7 +71,7 @@ public class PlotGUI extends Gui {
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.members.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.material")))
                 .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.title"))
                 .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.lore"))
-                .toItemStack()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player).show()));
+                .toItemStack()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, 1).show()));
 
         // Set item for the 'Plots' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.plots.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.material")))

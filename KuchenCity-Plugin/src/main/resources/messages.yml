@@ -9,6 +9,9 @@ menus:
     success: '&7Plot border changed to %border%.'
     has_not_owner: '&7This plot has no owners.'
     no_permission: 'You have no permission to edit the border.'
+  members:
+    has_not_owner: '&7This plot has no owners.'
+    no_permission: 'You have no permission to manage members on this plot.'
   create:
     has_owner: '&7This plot already has an owner.'
     plot_limit: '&7You cannot take any more plots.'
