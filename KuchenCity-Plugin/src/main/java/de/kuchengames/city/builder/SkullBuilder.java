@@ -55,6 +55,11 @@ public class SkullBuilder {
         return this;
     }
 
+    public SkullBuilder skullOwner(UUID uuid) {
+        this.itemMeta.setOwningPlayer(Bukkit.getOfflinePlayer(uuid));
+        return this;
+    }
+
     public SkullBuilder skullTexture(String var1) {
         PlayerProfile profile = Bukkit.createProfile(UUID.randomUUID());
         profile.setProperty(new ProfileProperty("textures", var1));
