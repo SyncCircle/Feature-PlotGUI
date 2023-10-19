@@ -100,7 +100,7 @@ public class PlotMembersGUI extends Gui {
             this.player.closeInventory();
             return;
         }
-        if(!plot.getOwners().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.border.admin")) {
+        if(!plot.getOwners().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.plot.admin")) {
             this.player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
                     + " "
                     + this.plugin.getMessagesConfig().getString("menus.members.no_permission", "menus.members.no_permission"));
