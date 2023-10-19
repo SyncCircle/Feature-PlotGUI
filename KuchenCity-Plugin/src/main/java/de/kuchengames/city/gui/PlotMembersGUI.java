@@ -33,6 +33,7 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 
 public class PlotMembersGUI extends Gui {
 
@@ -84,11 +85,11 @@ public class PlotMembersGUI extends Gui {
             }
         }
 
-        // Define the plotplayer
+        // Define plotplayer.
         PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId());
         Plot plot = plotPlayer.getCurrentPlot();
 
-        // Check player permission
+        // Check player permission.
         if(plot == null) {
             return;
         }
@@ -107,19 +108,20 @@ public class PlotMembersGUI extends Gui {
             return;
         }
 
-        List<OfflinePlotPlayer> plotPlayers = new ArrayList<>();
-        plot.getMembers().forEach(uuid -> plotPlayers.add(PlotSquared.platform().playerManager().getOfflinePlayer(uuid)));
-        plot.getTrusted().forEach(uuid -> plotPlayers.add(PlotSquared.platform().playerManager().getOfflinePlayer(uuid)));
+        // Add all trusted or added player to a list.
+        List<OfflinePlotPlayer> offlinePlotPlayers = new ArrayList<>();
+        plot.getMembers().forEach(uuid -> offlinePlotPlayers.add(PlotSquared.platform().playerManager().getOfflinePlayer(uuid)));
+        plot.getTrusted().forEach(uuid -> offlinePlotPlayers.add(PlotSquared.platform().playerManager().getOfflinePlayer(uuid)));
 
-        // Check and delete items from page-1.
+        // Check and delete items from page -1.
         if(page != 1) {
             for(int i = 0; i < 28 * (page -1); i++) {
-                plotPlayers.remove(0);
+                offlinePlotPlayers.remove(0);
             }
         }
 
         // Sets the button for the next page.
-        if(plotPlayers.size() > 28) {
+        if(offlinePlotPlayers.size() > 28) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.material").toUpperCase()))
                     .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.title", "menus.members.next_page.title"))
                     .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.lore", "menus.members.next_page.lore"))
@@ -138,8 +140,7 @@ public class PlotMembersGUI extends Gui {
                     .toItemStack()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
         }
 
-
-        for(OfflinePlotPlayer offlinePlotPlayer : plotPlayers) {
+        for(OfflinePlotPlayer offlinePlotPlayer : offlinePlotPlayers) {
             if(slots.isEmpty()) {
                 break;
             }
@@ -147,18 +148,23 @@ public class PlotMembersGUI extends Gui {
             // Create a GUI item for the material with a click event.
             // You can customize the item's appearance and behavior here.
             int slot = slots.remove(0);
-            this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new SkullBuilder().skullOwner(offlinePlotPlayer.getName())
+            this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new SkullBuilder().skullOwner(offlinePlotPlayer.getUUID())
                     .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.items.title", "menus.members.items.title").replace("%player%", offlinePlotPlayer.getName()))
                     .lore(plot.getMembers().contains(offlinePlotPlayer.getUUID()) ? this.plugin.getInventoryPlotGuiConfig().getString("menus.members.items.lore.member", "menus.members.items.lore.member") : plot.getTrusted().contains(offlinePlotPlayer.getUUID()) ? this.plugin.getInventoryPlotGuiConfig().getString("menus.members.items.lore.trusted", "menus.members.items.lore.trusted") : "")
                     .toItemStack()).asGuiItem(event -> {
-                        if(plot.getMembers().contains(offlinePlotPlayer.getUUID())) {
-                            plot.removeMember(offlinePlotPlayer.getUUID());
-                            new PlotMembersGUI(this.plugin, this.player, page).show();
-                        }
-                        if(plot.getTrusted().contains(offlinePlotPlayer.getUUID())) {
-                            plot.removeTrusted(offlinePlotPlayer.getUUID());
-                            new PlotMembersGUI(this.plugin, this.player, page).show();
-                        }
+                // Check if the player trusted or added and remove player.
+                if(plot.getMembers().contains(offlinePlotPlayer.getUUID())) {
+                    plot.removeMember(offlinePlotPlayer.getUUID());
+                }
+                if(plot.getTrusted().contains(offlinePlotPlayer.getUUID())) {
+                    plot.removeTrusted(offlinePlotPlayer.getUUID());
+                }
+                // Check was it the last player on page and open the correct page.
+                if (offlinePlotPlayers.isEmpty()) {
+                    new PlotMembersGUI(this.plugin, this.player, page -1).show();
+                } else {
+                    new PlotMembersGUI(this.plugin, this.player, page).show();
+                }
             }));
         }
     }
