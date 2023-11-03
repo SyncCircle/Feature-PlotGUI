@@ -71,11 +71,15 @@ public class PlotSettingService {
                 isCached = true;
             }
 
+            for(File.PlotSetting plotSetting : plotSettings) {
+                plotSettingMap.put(plotSetting.getPlotId(), plotSetting);
+            }
+
             if(!isCached) {
                 List<Plot> plots = new ArrayList<>(plotPlayer.getPlots());
                 for(Plot plot : plots) {
                     if(!plotSettingMap.containsKey(plot.getId())) {
-                        plotSettingMap.put(plot.getId(), new File.PlotSetting(plot.getId(), plot.getId().toString(), Material.GRASS_BLOCK));
+                        plotSettingMap.put(plot.getId(), new File.PlotSetting(plot.getId(), this.getDefaultName(plot.getId()), Material.GRASS_BLOCK));
                     }
                 }
             } else {
