@@ -20,6 +20,7 @@
 package de.kuchengames.city.gui;
 
 import com.plotsquared.core.PlotSquared;
+import com.plotsquared.core.events.TeleportCause;
 import com.plotsquared.core.player.PlotPlayer;
 import com.plotsquared.core.plot.Plot;
 import com.plotsquared.core.plot.PlotArea;
@@ -86,7 +87,7 @@ public class PlotCreateGUI extends Gui {
             if(plot.canClaim(plotPlayer)) {
                 plot.claim(plotPlayer, false, null, true, false);
                 this.player.closeInventory();
-                plot.teleportPlayer(plotPlayer, null);
+                plot.teleportPlayer(plotPlayer, TeleportCause.COMMAND_CLAIM, null);
             }
         }));
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.auto.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.auto.material")))
@@ -112,7 +113,7 @@ public class PlotCreateGUI extends Gui {
             if(plot.canClaim(plotPlayer)) {
                 plot.claim(plotPlayer, false, null, true, true);
                 this.player.closeInventory();
-                plot.teleportPlayer(plotPlayer, null);
+                plot.teleportPlayer(plotPlayer, TeleportCause.COMMAND_AUTO, null);
             }
         }));
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.plots.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.material")))
