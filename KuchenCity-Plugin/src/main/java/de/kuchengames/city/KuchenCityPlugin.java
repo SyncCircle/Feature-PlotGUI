@@ -78,6 +78,13 @@ public class KuchenCityPlugin extends JavaPlugin {
 
         Bukkit.getPluginManager().registerEvents(new PlayerListener(this), this);
         Bukkit.getPluginManager().registerEvents(new PlayerCommandPreprocessListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new PlayerJoinListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new PlayerQuitListener(this), this);
+
+        new PlotAPI().registerListener(new PlayerClaimPlotListener(this));
+        new PlotAPI().registerListener(new PlotChangeOwnerListener(this));
+        new PlotAPI().registerListener(new PostPlayerAutoPlotListener(this));
+        new PlotAPI().registerListener(new PlotDeleteListener(this));
 
         this.getLogger().info("City Plugin enabled.");
     }
