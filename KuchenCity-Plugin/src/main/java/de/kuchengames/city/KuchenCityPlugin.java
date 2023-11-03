@@ -19,10 +19,11 @@
 
 package de.kuchengames.city;
 
+import com.plotsquared.core.PlotAPI;
 import de.kuchengames.city.command.BorderCommand;
 import de.kuchengames.city.command.WallCommand;
-import de.kuchengames.city.listeners.PlayerCommandPreprocessListener;
-import de.kuchengames.city.listeners.PlayerListener;
+import de.kuchengames.city.listeners.*;
+import de.kuchengames.city.service.PlotSettingService;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -51,6 +52,8 @@ public class KuchenCityPlugin extends JavaPlugin {
     private FileConfiguration inventoryPlotGuiConfig;
     private FileConfiguration messagesConfig;
 
+    private PlotSettingService plotSettingService;
+
     @Override
     public void onEnable() {
 
@@ -60,6 +63,8 @@ public class KuchenCityPlugin extends JavaPlugin {
         this.inventoryPlotGuiConfigFile = new File(this.getDataFolder(), "inventories/inventory-plotgui.yml");
         this.messageConfigFile = new File(this.getDataFolder(), "messages.yml");
         this.reload();
+
+        this.plotSettingService = new PlotSettingService(this);
 
         try {
             RegisteredServiceProvider<Economy> economyRegisteredServiceProvider = Bukkit.getServicesManager().getRegistration(Economy.class);
@@ -99,5 +104,9 @@ public class KuchenCityPlugin extends JavaPlugin {
 
     public FileConfiguration getMessagesConfig() {
         return messagesConfig;
+    }
+
+    public PlotSettingService getPlotSettingService() {
+        return plotSettingService;
     }
 }
