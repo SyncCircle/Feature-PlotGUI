@@ -15,3 +15,5 @@ menus:
   create:
     has_owner: '&7This plot already has an owner.'
     plot_limit: '&7You cannot take any more plots.'
+  plots:
+    default_name: '&aPlot &8(&7%plotId%&8)'
