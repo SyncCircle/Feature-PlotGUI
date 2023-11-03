@@ -19,11 +19,18 @@
 
 package de.kuchengames.city.gui;
 
+import com.plotsquared.core.PlotSquared;
+import com.plotsquared.core.player.PlotPlayer;
+import com.plotsquared.core.plot.Plot;
 import de.kuchengames.city.KuchenCityPlugin;
+import de.kuchengames.city.builder.ItemBuilder;
 import dev.triumphteam.gui.guis.Gui;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 public class PlotPlotsGUI extends Gui {
 
@@ -31,13 +38,82 @@ public class PlotPlotsGUI extends Gui {
 
     private Player player;
 
-    public PlotPlotsGUI(KuchenCityPlugin plugin, Player player) {
+    /**
+     * Creates a new instance of PlotPlotsGUI to manage plots.
+     *
+     * @param plugin The main plugin.
+     * @param player The player for whom the GUI is displayed.
+     * @param page The number of page.
+     */
+    public PlotPlotsGUI(KuchenCityPlugin plugin, Player player, int page) {
         super(6, plugin.getInventoryPlotGuiConfig().getString("menus.plots.title", "menus.plots.title"), Collections.emptySet());
+        this.disableAllInteractions();
 
-        this.build();
+        this.plugin = plugin;
+        this.player = player;
+
+        // Set up the GUI layout with filler items.
+        // You can customize the layout based on your plugin's design.
+        // It includes border and filler items.
+        this.getFiller().fillBorder(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.getFiller().fill(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.setItem(1, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.setItem(7, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.setItem(9, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.setItem(17, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.setItem(36, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.setItem(44, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.setItem(46, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.setItem(52, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+
+        this.build(page);
     }
 
-    private void build() {
+    private void build(int page) {
+        List<Integer> slots = new ArrayList<>();
+
+        // List all usable slots.
+        int width = 9;
+        int rows = 6;
+        for (int row = 1; row < rows - 1; row++) {
+            for (int column = 1; column < width - 1; column++) {
+                int slotIndex = row * width + column;
+                slots.add(slotIndex);
+            }
+        }
+
+        // Define plotplayer.
+        PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId());
+
+        // Add all own plots to a list.
+        List<Plot> plots = new ArrayList<>(plotPlayer.getPlots());
+
+        // Check and delete items from page -1.
+        if(page != 1) {
+            for(int i = 0; i < 28 * (page -1); i++) {
+                plots.remove(0);
+            }
+        }
+
+        // Sets the button for the next page.
+        if(plots.size() > 28) {
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.material").toUpperCase()))
+                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.title", "menus.members.next_page.title"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.lore", "menus.members.next_page.lore"))
+                    .toItemStack()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, page +1).show()));
+        }
+        // Sets the button for the previous page.
+        if(page >= 2) {
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.material").toUpperCase()))
+                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.title", "menus.members.back_page.title"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.lore", "menus.members.back_page.lore"))
+                    .toItemStack()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, page -1).show()));
+        } else {
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.material").toUpperCase()))
+                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.title", "menus.members.back_page.title"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.lore", "menus.members.back_page.lore"))
+                    .toItemStack()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
+        }
 
     }
 
