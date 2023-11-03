@@ -46,7 +46,6 @@ public class PlayerCommandPreprocessListener implements Listener {
      */
     @EventHandler
     public void onEvent(PlayerCommandPreprocessEvent event) {
-        if(event.getPlayer() == null) return;
         Player player = event.getPlayer();
 
         // Check if the player use the "/p" or "/p gui" command.
