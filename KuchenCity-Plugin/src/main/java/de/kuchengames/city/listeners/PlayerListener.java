@@ -68,7 +68,7 @@ public class PlayerListener implements Listener {
 
         int speedLevelByCorechen = player.getPersistentDataContainer().getOrDefault(NamespacedKey.fromString("corechen:speed"), PersistentDataType.INTEGER, 0);
 
-        if (plotPlayer.getLocation().isPlotRoad() && player.isSneaking()) {
+        if (plotPlayer.getLocation().isPlotRoad() && player.isSprinting()) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, PotionEffect.INFINITE_DURATION, this.plugin.getConfig().getInt("sneakSpeed", 5)));
         } else {
             if (speedLevelByCorechen == 0)
