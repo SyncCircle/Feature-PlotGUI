@@ -23,6 +23,7 @@ import com.plotsquared.core.PlotAPI;
 import de.kuchengames.city.command.BorderCommand;
 import de.kuchengames.city.command.WallCommand;
 import de.kuchengames.city.listeners.*;
+import de.kuchengames.city.performance.xScheduler;
 import de.kuchengames.city.service.PlotSettingService;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.milkbowl.vault.economy.Economy;
@@ -54,8 +55,12 @@ public class KuchenCityPlugin extends JavaPlugin {
 
     private PlotSettingService plotSettingService;
 
+    private xScheduler scheduler;
+
     @Override
     public void onEnable() {
+
+        this.scheduler = new xScheduler(this);
 
         this.saveDefaultConfig();
         this.saveResource("inventories/inventory-plotgui.yml", true);
@@ -115,5 +120,9 @@ public class KuchenCityPlugin extends JavaPlugin {
 
     public PlotSettingService getPlotSettingService() {
         return plotSettingService;
+    }
+
+    public xScheduler getScheduler() {
+        return scheduler;
     }
 }
