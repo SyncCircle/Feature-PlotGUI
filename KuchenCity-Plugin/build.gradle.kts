@@ -8,7 +8,7 @@ dependencies {
     implementation(platform("com.intellectualsites.bom:bom-newest:1.35"))
     compileOnly("com.intellectualsites.plotsquared:plotsquared-core")
     compileOnly("com.intellectualsites.plotsquared:plotsquared-bukkit") { isTransitive = false }
-    compileOnly("dev.triumphteam:triumph-gui:3.1.5")
+    compileOnly("dev.triumphteam:triumph-gui:3.1.7")
     compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Core")
     compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit") { isTransitive = false }
 }
