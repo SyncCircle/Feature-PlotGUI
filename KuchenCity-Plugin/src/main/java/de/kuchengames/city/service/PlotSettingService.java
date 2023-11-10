@@ -39,6 +39,8 @@ public class PlotSettingService {
 
     private Map<UUID, Map<PlotId, File.PlotSetting>> plotSettings = new HashMap<>();
 
+    private List<UUID> renameList = new ArrayList<>();
+
     public PlotSettingService(KuchenCityPlugin plugin) {
         this.plugin = plugin;
 
@@ -134,5 +136,9 @@ public class PlotSettingService {
 
     public Map<UUID, Map<PlotId, File.PlotSetting>> getPlotSettings() {
         return plotSettings;
+    }
+
+    public List<UUID> getRenameList() {
+        return renameList;
     }
 }
