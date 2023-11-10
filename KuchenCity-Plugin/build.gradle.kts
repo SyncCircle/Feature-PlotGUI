@@ -10,6 +10,7 @@ dependencies {
     compileOnly("com.intellectualsites.plotsquared:plotsquared-bukkit") { isTransitive = false }
     compileOnly("dev.triumphteam:triumph-gui:3.1.7")
     compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Core")
+    compileOnly("io.netty:netty-all:5.0.0.Alpha2")
     compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit") { isTransitive = false }
 }
 
