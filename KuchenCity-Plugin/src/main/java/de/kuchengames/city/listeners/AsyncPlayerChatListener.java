@@ -1,0 +1,68 @@
+/*
+ * Copyright (c) 2023 - present | LuciferMorningstarDev <contact@lucifer-morningstar.dev>
+ * Copyright (c) 2023 - present | kuchengames.de <contact@kuchengames.de>
+ * Copyright (c) 2023 - present | kuchengames.de team and contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package de.kuchengames.city.listeners;
+
+import de.kuchengames.city.KuchenCityPlugin;
+import de.kuchengames.city.file.File;
+import net.md_5.bungee.api.ChatColor;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
+
+import java.util.Map;
+import java.util.concurrent.ScheduledFuture;
+
+public class AsyncPlayerChatListener implements Listener {
+
+    private KuchenCityPlugin plugin;
+
+    public AsyncPlayerChatListener(KuchenCityPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler
+    public void onEvent(AsyncPlayerChatEvent event) {
+        Player player = event.getPlayer();
+        if(this.plugin.getPlotSettingService().getRenameList().containsKey(player.getUniqueId())) {
+            event.setCancelled(true);
+            String message = event.getMessage();
+
+            Map<File.PlotSetting, ScheduledFuture<?>> map = this.plugin.getPlotSettingService().getRenameList().get(player.getUniqueId());
+            File.PlotSetting plotSetting = map.keySet().stream().toList().get(0);
+            ScheduledFuture<?> schedule = map.get(plotSetting);
+
+            if(ChatColor.stripColor(message).equalsIgnoreCase("cancel")) {
+                schedule.cancel(false);
+                this.plugin.getPlotSettingService().getRenameList().remove(player.getUniqueId());
+                player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.cancel", "menus.plots.rename.cancel")));
+                return;
+            }
+            if(!schedule.isDone()) {
+                schedule.cancel(false);
+                this.plugin.getPlotSettingService().getRenameList().remove(player.getUniqueId());
+            }
+
+            plotSetting.setName(message);
+            this.plugin.getPlotSettingService().getPlotSettings().get(player.getUniqueId()).replace(plotSetting.plotId, plotSetting);
+            player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.success", "menus.plots.rename.success").replace("%name%", message)));
+        }
+    }
+}
