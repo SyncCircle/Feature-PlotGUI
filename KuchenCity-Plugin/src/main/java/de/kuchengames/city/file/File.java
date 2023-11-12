@@ -48,5 +48,17 @@ public class File {
         public Material getIcon() {
             return icon;
         }
+
+        public void setPlotId(PlotId plotId) {
+            this.plotId = plotId;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public void setIcon(Material icon) {
+            this.icon = icon;
+        }
     }
 }
