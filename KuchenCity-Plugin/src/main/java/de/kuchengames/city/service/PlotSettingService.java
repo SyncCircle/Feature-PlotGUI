@@ -32,6 +32,7 @@ import org.bukkit.entity.Player;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.concurrent.ScheduledFuture;
 
 public class PlotSettingService {
 
@@ -39,7 +40,7 @@ public class PlotSettingService {
 
     private Map<UUID, Map<PlotId, File.PlotSetting>> plotSettings = new HashMap<>();
 
-    private List<UUID> renameList = new ArrayList<>();
+    private Map<UUID, Map<File.PlotSetting, ScheduledFuture<?>>> renameList = new HashMap<>();
 
     public PlotSettingService(KuchenCityPlugin plugin) {
         this.plugin = plugin;
@@ -138,7 +139,7 @@ public class PlotSettingService {
         return plotSettings;
     }
 
-    public List<UUID> getRenameList() {
+    public Map<UUID, Map<File.PlotSetting, ScheduledFuture<?>>> getRenameList() {
         return renameList;
     }
 }
