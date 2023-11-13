@@ -47,6 +47,59 @@ menus:
         trusted: '&7Trusted: §&a✔\n\n&rLeft click to remove.'
   plots:
     title: '&aPlots'
+    next_page:
+      title: '&6Next Page'
+      lore: 'Click to go to the next page.'
+      material: 'ARROW'
+      slot: 50
+    back_page:
+      title: '&6Back Page'
+      lore: 'Click to go to the back page.'
+      material: 'ARROW'
+      slot: 48
+    items:
+      lore: '&7Left click to teleport\nRight click to edit.\nShift-right click to delete. &c&lNOT CANCELABLE'
+    setting:
+      title: '&bPlotsettings'
+      icon:
+        title: '&ePlot Icon'
+        slot: 15
+      rename:
+        title: '&6Rename'
+        lore: '&7Left click to rename the plot.'
+        material: 'ANVIL'
+        slot: 33
+      back_page:
+        title: '&6Back Page'
+        lore: 'Click to go to the back page.'
+        material: 'ARROW'
+        slot: 48
+      item:
+        next_page:
+          title: '&6Next Page'
+          lore: 'Click to go to the next item page.'
+          material: 'GUNPOWDER'
+          slot: 40
+        back_page:
+          title: '&6Back Page'
+          lore: 'Click to go to the back item page.'
+          material: 'GUNPOWDER'
+          slot: 37
+        lore: '&7Left click to set.'
+      items:
+        - 'DIRT;Dreck'
+        - 'GRASS_BLOCK;Grassblock'
+        - 'SEA_LANTERN;Seelaterne'
+        - 'COMMAND_BLOCK;Commandblock'
+        - 'OAK_LOG;Eichenstamm'
+        - 'DIAMOND_SWORD;Diamantschwert'
+        - 'GOLDEN_HOE;Goldhacke'
+        - 'WHITE_WOOL;Weiße Wolle'
+        - 'RED_WOOL;Rote Wolle'
+        - 'BLUE_WOOL;Blaue Wolle'
+        - 'ORANGE_WOOL;Orange Wolle'
+        - 'LIME_WOOL;Hellgrüne Wolle'
+        - 'PINK_WOOL;ROSA Wolle'
   visit:
     title: '&9Visit'
   create:
