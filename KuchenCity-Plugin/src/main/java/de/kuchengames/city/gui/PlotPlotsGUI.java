@@ -20,17 +20,22 @@
 package de.kuchengames.city.gui;
 
 import com.plotsquared.core.PlotSquared;
+import com.plotsquared.core.events.TeleportCause;
 import com.plotsquared.core.player.PlotPlayer;
 import com.plotsquared.core.plot.Plot;
+import com.plotsquared.core.plot.PlotId;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
+import de.kuchengames.city.file.File;
 import dev.triumphteam.gui.guis.Gui;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 public class PlotPlotsGUI extends Gui {
 
@@ -97,22 +102,55 @@ public class PlotPlotsGUI extends Gui {
 
         // Sets the button for the next page.
         if(plots.size() > 28) {
-            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.material").toUpperCase()))
-                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.title", "menus.members.next_page.title"))
-                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.lore", "menus.members.next_page.lore"))
-                    .toItemStack()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, page +1).show()));
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.next_page.material").toUpperCase()))
+                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.next_page.title", "menus.plots.next_page.title"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.next_page.lore", "menus.plots.next_page.lore"))
+                    .toItemStack()).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, page +1).show()));
         }
         // Sets the button for the previous page.
         if(page >= 2) {
-            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.material").toUpperCase()))
-                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.title", "menus.members.back_page.title"))
-                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.lore", "menus.members.back_page.lore"))
-                    .toItemStack()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, page -1).show()));
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.material").toUpperCase()))
+                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.title", "menus.plots.back_page.title"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.lore", "menus.plots.back_page.lore"))
+                    .toItemStack()).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, page -1).show()));
         } else {
-            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.material").toUpperCase()))
-                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.title", "menus.members.back_page.title"))
-                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.lore", "menus.members.back_page.lore"))
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.material").toUpperCase()))
+                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.title", "menus.plots.back_page.title"))
+                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.lore", "menus.plots.back_page.lore"))
                     .toItemStack()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
+        }
+
+        Map<PlotId, File.PlotSetting> map = this.plugin.getPlotSettingService().getPlotSettings().get(this.player.getUniqueId());
+
+        for(Plot plot : plots) {
+            if(slots.isEmpty()) {
+                break;
+            }
+
+            if(map.containsKey(plot.getId())) {
+                File.PlotSetting plotSetting = map.get(plot.getId());
+
+                // Create a GUI item for the material with a click event.
+                // You can customize the item's appearance and behavior here.
+                int slot = slots.remove(0);
+                this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(plotSetting.getIcon())
+                        .displayName(plotSetting.getName())
+                        .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.items.lore", "menus.plots.items.lore"))
+                        .toItemStack()).asGuiItem(event -> {
+                    // Check if right, left click or sift right click.
+                    if(event.getClick() == ClickType.LEFT) {
+                        // Teleport player to the plot.
+                        this.player.closeInventory();
+                        plot.teleportPlayer(plotPlayer, TeleportCause.COMMAND_HOME, null);
+                    }
+                    if(event.getClick() == ClickType.RIGHT) {
+                        new PlotPlotsSettingGUI(this.plugin, this.player, 1, plotSetting).show();
+                    }
+                    if(event.getClick() == ClickType.SHIFT_RIGHT) {
+                        plot.getPlotModificationManager().deletePlot(plotPlayer, null);
+                    }
+                }));
+            }
         }
 
     }
