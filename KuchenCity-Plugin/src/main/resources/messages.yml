@@ -17,3 +17,9 @@ menus:
     plot_limit: '&7You cannot take any more plots.'
   plots:
     default_name: '&aPlot &8(&7%plotId%&8)'
+    rename:
+      progress: '&7Give your plot a new name. Type &cCANCEL &7to cancel.'
+      cancel: '&7The renaming of the plot was canceled.'
+      success: '&7Your plot has been successfully renamed to %name%&7.'
+    icon:
+      success: '&7Plot icon changed to %icon%.'
