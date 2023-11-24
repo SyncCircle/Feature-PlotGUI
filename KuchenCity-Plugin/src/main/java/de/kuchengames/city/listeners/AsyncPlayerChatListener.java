@@ -52,7 +52,7 @@ public class AsyncPlayerChatListener implements Listener {
             if(ChatColor.stripColor(message).equalsIgnoreCase("cancel")) {
                 schedule.cancel(false);
                 this.plugin.getPlotSettingService().getRenameList().remove(player.getUniqueId());
-                player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.setting.rename.cancel", "menus.plots.setting.rename.cancel")));
+                player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.cancel", "menus.plots.setting.rename.cancel")));
                 return;
             }
             if(!schedule.isDone()) {
@@ -62,7 +62,7 @@ public class AsyncPlayerChatListener implements Listener {
 
             plotSetting.setName(message);
             this.plugin.getPlotSettingService().getPlotSettings().get(player.getUniqueId()).replace(plotSetting.plotId, plotSetting);
-            player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.setting.rename.success", "menus.plots.setting.rename.success").replace("%name%", message)));
+            player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.success", "menus.plots.setting.rename.success").replace("%name%", message)));
         }
     }
 }
