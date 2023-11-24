@@ -1,5 +1,6 @@
 config-version: 1 # DO NOT CHANGE
 
+#Use "/n" to make a new line in lores.
 menus:
   plotgui:
     title: '&7&lPlot Menü'
