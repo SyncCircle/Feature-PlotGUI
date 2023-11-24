@@ -44,8 +44,8 @@ menus:
     items:
       title: '&e%player%'
       lore:
-        member: '&7Member: &a✔\n\n&rLeft click to remove.'
-        trusted: '&7Trusted: §&a✔\n\n&rLeft click to remove.'
+        member: '&7Member: &a✔/n/n&rLeft click to remove.'
+        trusted: '&7Trusted: §&a✔/n/n&rLeft click to remove.'
   plots:
     title: '&aPlots'
     next_page:
@@ -59,7 +59,7 @@ menus:
       material: 'ARROW'
       slot: 48
     items:
-      lore: '&7Left click to teleport\nRight click to edit.\nShift-right click to delete. &c&lNOT CANCELABLE'
+      lore: '&7Left click to teleport/nRight click to edit./nShift-right click to delete. &c&lNOT CANCELABLE'
     setting:
       title: '&bPlotsettings'
       icon:
