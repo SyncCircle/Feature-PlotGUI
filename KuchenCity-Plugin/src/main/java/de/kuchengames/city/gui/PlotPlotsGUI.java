@@ -28,9 +28,11 @@ import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
 import de.kuchengames.city.file.File;
 import dev.triumphteam.gui.guis.Gui;
+import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.ItemFlag;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -51,7 +53,7 @@ public class PlotPlotsGUI extends Gui {
      * @param page The number of page.
      */
     public PlotPlotsGUI(KuchenCityPlugin plugin, Player player, int page) {
-        super(6, plugin.getInventoryPlotGuiConfig().getString("menus.plots.title", "menus.plots.title"), Collections.emptySet());
+        super(6, ChatColor.translateAlternateColorCodes('&', plugin.getInventoryPlotGuiConfig().getString("menus.plots.title", "menus.plots.title")), Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;
@@ -60,16 +62,16 @@ public class PlotPlotsGUI extends Gui {
         // Set up the GUI layout with filler items.
         // You can customize the layout based on your plugin's design.
         // It includes border and filler items.
-        this.getFiller().fillBorder(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.getFiller().fill(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.setItem(1, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.setItem(7, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.setItem(9, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.setItem(17, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.setItem(36, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.setItem(44, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.setItem(46, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
-        this.setItem(52, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).asGuiItem());
+        this.getFiller().fillBorder(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.getFiller().fill(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.setItem(1, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.setItem(7, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.setItem(9, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.setItem(17, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.setItem(36, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.setItem(44, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.setItem(46, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.setItem(52, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
 
         this.build(page);
     }
@@ -103,21 +105,21 @@ public class PlotPlotsGUI extends Gui {
         // Sets the button for the next page.
         if(plots.size() > 28) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.next_page.material").toUpperCase()))
-                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.next_page.title", "menus.plots.next_page.title"))
-                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.next_page.lore", "menus.plots.next_page.lore"))
-                    .toItemStack()).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, page +1).show()));
+                    .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.next_page.title", "menus.plots.next_page.title")))
+                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.next_page.lore", "menus.plots.next_page.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, page +1).show()));
         }
         // Sets the button for the previous page.
         if(page >= 2) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.material").toUpperCase()))
-                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.title", "menus.plots.back_page.title"))
-                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.lore", "menus.plots.back_page.lore"))
-                    .toItemStack()).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, page -1).show()));
+                    .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.title", "menus.plots.back_page.title")))
+                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.lore", "menus.plots.back_page.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, page -1).show()));
         } else {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.material").toUpperCase()))
-                    .displayName(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.title", "menus.plots.back_page.title"))
-                    .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.lore", "menus.plots.back_page.lore"))
-                    .toItemStack()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
+                    .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.title", "menus.plots.back_page.title")))
+                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.back_page.lore", "menus.plots.back_page.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
         }
 
         Map<PlotId, File.PlotSetting> map = this.plugin.getPlotSettingService().getPlotSettings().get(this.player.getUniqueId());
@@ -134,9 +136,9 @@ public class PlotPlotsGUI extends Gui {
                 // You can customize the item's appearance and behavior here.
                 int slot = slots.remove(0);
                 this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(plotSetting.getIcon())
-                        .displayName(plotSetting.getName())
-                        .lore(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.items.lore", "menus.plots.items.lore"))
-                        .toItemStack()).asGuiItem(event -> {
+                        .displayName(ChatColor.translateAlternateColorCodes('&', plotSetting.getName()))
+                        .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.items.lore", "menus.plots.items.lore")).split("/n"))
+                        .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> {
                     // Check if right, left click or sift right click.
                     if(event.getClick() == ClickType.LEFT) {
                         // Teleport player to the plot.
