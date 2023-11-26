@@ -51,16 +51,16 @@ public class PlotGUI extends Gui {
         // Set up the GUI layout with filler items.
         // You can customize the layout based on your plugin's design.
         // It includes border and filler items.
-        this.getFiller().fillBorder(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.getFiller().fill(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(1, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(7, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(9, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(17, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(27, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(35, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(37, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(43, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.getFiller().fillBorder(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.getFiller().fill(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(1, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(7, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(9, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(17, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(27, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(35, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(37, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(43, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
 
         this.build();
     }
@@ -73,31 +73,31 @@ public class PlotGUI extends Gui {
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.members.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.material")))
                 .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.title")))
                 .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.lore")).split("/n"))
-                .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, 1).show()));
+                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, 1).show()));
 
         // Set item for the 'Plots' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.plots.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.material")))
                 .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.title")))
                 .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.lore")).split("/n"))
-                .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, 1).show()));
+                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, 1).show()));
 
         // Set item for the 'Visit' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.visit.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.material")))
                 .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.title")))
                 .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.lore")).split("/n"))
-                .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotVisitGUI(this.plugin, this.player, 1).show()));
+                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotVisitGUI(this.plugin, this.player, 1).show()));
 
         // Set item for the 'Create' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.create.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.material")))
                 .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.title", "menus.plotgui.create.title")))
                 .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.lore", "menus.plotgui.create.lore")).split("/n"))
-                .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotCreateGUI(this.plugin, this.player).show()));
+                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotCreateGUI(this.plugin, this.player).show()));
 
         // Set item for the 'Settings' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.settings.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.material")))
                 .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.title")))
                 .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.lore")).split("/n"))
-                .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotSettingsGUI(this.plugin, this.player)));
+                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotSettingsGUI(this.plugin, this.player)));
     }
 
     public void show() {

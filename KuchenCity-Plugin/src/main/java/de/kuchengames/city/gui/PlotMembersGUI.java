@@ -59,16 +59,16 @@ public class PlotMembersGUI extends Gui {
         // Set up the GUI layout with filler items.
         // You can customize the layout based on your plugin's design.
         // It includes border and filler items.
-        this.getFiller().fillBorder(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.getFiller().fill(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(1, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(7, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(9, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(17, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(36, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(44, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(46, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
-        this.setItem(52, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
+        this.getFiller().fillBorder(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.getFiller().fill(dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(1, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(7, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(9, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(17, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(36, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(44, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(46, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(52, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
 
         this.build(page);
     }
@@ -129,19 +129,19 @@ public class PlotMembersGUI extends Gui {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.material").toUpperCase()))
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.title", "menus.members.next_page.title")))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.next_page.lore", "menus.members.next_page.lore")).split("/n"))
-                    .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, page +1).show()));
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, page +1).show()));
         }
         // Sets the button for the previous page.
         if(page >= 2) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.material").toUpperCase()))
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.title", "menus.members.back_page.title")))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.lore", "menus.members.back_page.lore")))
-                    .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, page -1).show()));
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, page -1).show()));
         } else {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.members.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.material").toUpperCase()))
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.title", "menus.members.back_page.title")))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.back_page.lore", "menus.members.back_page.lore")).split("/n"))
-                    .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
         }
 
         for(OfflinePlotPlayer offlinePlotPlayer : offlinePlotPlayers) {
@@ -155,7 +155,7 @@ public class PlotMembersGUI extends Gui {
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new SkullBuilder().skullOwner(offlinePlotPlayer.getUUID())
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.members.items.title", "menus.members.items.title").replace("%player%", offlinePlotPlayer.getName())))
                     .lore(ColorUtil.colorizeString(plot.getMembers().contains(offlinePlotPlayer.getUUID()) ? this.plugin.getInventoryPlotGuiConfig().getString("menus.members.items.lore.member", "menus.members.items.lore.member") : plot.getTrusted().contains(offlinePlotPlayer.getUUID()) ? this.plugin.getInventoryPlotGuiConfig().getString("menus.members.items.lore.trusted", "menus.members.items.lore.trusted") : "").split("/n"))
-                    .toItemStack()).flags(ItemFlag.HIDE_ATTRIBUTES).asGuiItem(event -> {
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
                 // Check if the player trusted or added and remove player.
                 if(plot.getMembers().contains(offlinePlotPlayer.getUUID())) {
                     plot.removeMember(offlinePlotPlayer.getUUID());
