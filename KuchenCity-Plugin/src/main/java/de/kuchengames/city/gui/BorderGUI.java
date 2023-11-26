@@ -26,8 +26,8 @@ import com.plotsquared.core.plot.Plot;
 import com.sk89q.worldedit.function.pattern.Pattern;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
+import de.kuchengames.dependencies.util.ColorUtil;
 import dev.triumphteam.gui.guis.Gui;
-import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -50,7 +50,7 @@ public class BorderGUI extends Gui {
      * @param page The number of page.
      */
     public BorderGUI(KuchenCityPlugin plugin, Player player, int page) {
-        super(6, ChatColor.translateAlternateColorCodes('&', plugin.getInventoryPlotGuiConfig().getString("menus.border.title", "menus.border.title") + " §8- §7" + page), Collections.emptySet());
+        super(6, ColorUtil.colorizeString(plugin.getInventoryPlotGuiConfig().getString("menus.border.title", "menus.border.title") + " §8- §7" + page), Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;
@@ -100,15 +100,15 @@ public class BorderGUI extends Gui {
         // Sets the button for the next page.
         if(items.size() > 28) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.border.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.next_page.material").toUpperCase()))
-                    .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.border.next_page.title", "menus.border.next_page.title")))
-                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.border.next_page.lore", "menus.border.next_page.lore")).split("/n"))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.next_page.title", "menus.border.next_page.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.next_page.lore", "menus.border.next_page.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new BorderGUI(this.plugin, this.player, page +1).show()));
         }
         // Sets the button for the previous page.
         if(page >= 2) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.border.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.back_page.material").toUpperCase()))
-                    .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.border.back_page.title", "menus.border.back_page.title")))
-                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.border.back_page.lore", "menus.border.back_page.lore")).split("/n"))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.back_page.title", "menus.border.back_page.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.back_page.lore", "menus.border.back_page.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new BorderGUI(this.plugin, this.player, page -1).show()));
         }
 
@@ -124,8 +124,8 @@ public class BorderGUI extends Gui {
             // You can customize the item's appearance and behavior here.
             int slot = slots.remove(0);
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(material)
-                    .displayName(ChatColor.translateAlternateColorCodes('&', itemString[1] + " §7(" + (this.player.hasPermission("city.border." + material.name()) ? "§a✔" : "§c✘") + "§7)"))
-                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.border.lore", "menus.border.lore")).split("/n"))
+                    .displayName(ColorUtil.colorizeString(itemString[1] + " §7(" + (this.player.hasPermission("city.border." + material.name()) ? "§a✔" : "§c✘") + "§7)"))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.border.lore", "menus.border.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> {
                 // Handle the item click event, typically applying border patterns to plots.
                 // You can customize the behavior based on your plugin's functionality.
@@ -149,7 +149,7 @@ public class BorderGUI extends Gui {
                     return;
                 }
                 if(!plot.getOwners().contains(this.player.getUniqueId()) && !plot.getTrusted().contains(this.player.getUniqueId()) && !this.player.hasPermission("city.border.admin")) {
-                    this.player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
+                    this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
                             + " "
                             + this.plugin.getMessagesConfig().getString("menus.border.no_permission", "menus.border.no_permission")));
                     this.player.closeInventory();
@@ -160,7 +160,7 @@ public class BorderGUI extends Gui {
                 Pattern pattern = ConfigurationUtil.BLOCK_BUCKET.parseString(material.name()).toPattern();
                 plot.getPlotModificationManager().setComponent("border", pattern, plotPlayer, null);
                 this.player.closeInventory();
-                this.player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
+                this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
                         + " "
                         + this.plugin.getMessagesConfig().getString("menus.border.success", "menus.border.success").replace("%border%", itemString[1])));
             }));
