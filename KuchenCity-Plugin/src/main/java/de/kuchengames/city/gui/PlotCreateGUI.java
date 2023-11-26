@@ -118,9 +118,11 @@ public class PlotCreateGUI extends Gui {
                 plot.teleportPlayer(plotPlayer, TeleportCause.COMMAND_AUTO, null);
             }
         }));
+        int allowedPlots = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getAllowedPlots();
+        int plotCount = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getPlotCount();
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.plots.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.material")))
                 .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.title", "menus.create.plots.title")))
-                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.lore", "menus.create.plots.lore").replace("%available_plots%", String.valueOf(PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getAllowedPlots() - PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getPlotCount()))).split("/n"))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.lore", "menus.create.plots.lore").replace("%available_plots%", String.valueOf((allowedPlots == Integer.MAX_VALUE) ? (this.plugin.getConfig().getInt("max_plots", 100) - plotCount) : (allowedPlots - plotCount)))).split("/n"))
                 .toItemStack()).flags(ItemFlag.values()).asGuiItem());
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.material").toUpperCase()))
                 .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.title", "menus.create.back_page.title")))
