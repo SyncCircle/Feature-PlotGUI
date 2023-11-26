@@ -111,10 +111,7 @@ public class PlotMembersGUI extends Gui {
 
         // Add all trusted or added player to a list.
         List<OfflinePlotPlayer> offlinePlotPlayers = new ArrayList<>();
-        plot.getMembers().forEach(uuid -> {
-            OfflinePlotPlayer offlinePlotPlayer = PlotSquared.platform().playerManager().getOfflinePlayer(uuid);
-            offlinePlotPlayers.add(PlotSquared.platform().playerManager().getOfflinePlayer(uuid));
-        });
+        plot.getMembers().forEach(uuid -> offlinePlotPlayers.add(PlotSquared.platform().playerManager().getOfflinePlayer(uuid)));
         plot.getTrusted().forEach(uuid -> offlinePlotPlayers.add(PlotSquared.platform().playerManager().getOfflinePlayer(uuid)));
 
         // Check and delete items from page -1.
