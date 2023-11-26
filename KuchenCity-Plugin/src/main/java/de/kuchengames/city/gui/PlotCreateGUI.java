@@ -27,8 +27,8 @@ import com.plotsquared.core.plot.PlotArea;
 import com.plotsquared.core.plot.PlotId;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
+import de.kuchengames.dependencies.util.ColorUtil;
 import dev.triumphteam.gui.guis.Gui;
-import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -42,7 +42,7 @@ public class PlotCreateGUI extends Gui {
     private Player player;
 
     public PlotCreateGUI(KuchenCityPlugin plugin, Player player) {
-        super(3, ChatColor.translateAlternateColorCodes('&', plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.title", "menus.plotgui.create.title")), Collections.emptySet());
+        super(3, ColorUtil.colorizeString(plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.title", "menus.plotgui.create.title")), Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;
@@ -62,8 +62,8 @@ public class PlotCreateGUI extends Gui {
 
     private void build() {
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.claim.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.claim.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.create.claim.title", "menus.create.claim.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.create.claim.lore", "menus.create.claim.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.claim.title", "menus.create.claim.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.claim.lore", "menus.create.claim.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> {
             PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId());
             Plot plot = plotPlayer.getCurrentPlot();
@@ -72,7 +72,7 @@ public class PlotCreateGUI extends Gui {
                 return;
             }
             if(plotPlayer.getPlotCount() >= plotPlayer.getAllowedPlots() || plotPlayer.getPlotCount() >= 100) {
-                this.player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
+                this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
                         + " "
                         + this.plugin.getMessagesConfig().getString("menus.create.plot_limit", "menus.create.plot_limit")));
                 this.player.closeInventory();
@@ -93,13 +93,13 @@ public class PlotCreateGUI extends Gui {
             }
         }));
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.auto.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.auto.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.create.auto.title", "menus.create.auto.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&',this.plugin.getInventoryPlotGuiConfig().getString("menus.create.auto.lore", "menus.create.auto.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.auto.title", "menus.create.auto.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.auto.lore", "menus.create.auto.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> {
             PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId());
 
             if(plotPlayer.getPlotCount() >= plotPlayer.getAllowedPlots() || plotPlayer.getPlotCount() >= this.plugin.getConfig().getInt("max_plots", 100)) {
-                this.player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
+                this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")
                         + " "
                         + this.plugin.getMessagesConfig().getString("menus.create.plot_limit", "menus.create.plot_limit")));
                 this.player.closeInventory();
@@ -119,12 +119,12 @@ public class PlotCreateGUI extends Gui {
             }
         }));
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.plots.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.title", "menus.create.plots.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.lore", "menus.create.plots.lore").replace("%available_plots%", String.valueOf(PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getAllowedPlots() - PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getPlotCount()))).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.title", "menus.create.plots.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.plots.lore", "menus.create.plots.lore").replace("%available_plots%", String.valueOf(PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getAllowedPlots() - PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId()).getPlotCount()))).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.create.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.material").toUpperCase()))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.title", "menus.create.back_page.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.lore", "menus.create.back_page.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.title", "menus.create.back_page.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.create.back_page.lore", "menus.create.back_page.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
     }
 
