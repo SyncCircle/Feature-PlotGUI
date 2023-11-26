@@ -21,6 +21,7 @@ package de.kuchengames.city.command;
 
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.gui.WallGUI;
+import de.kuchengames.dependencies.util.ColorUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -57,7 +58,7 @@ public class WallCommand implements CommandExecutor {
 
         // Check if the player has permission to use the "/wall" command.
         if (!player.hasPermission("city.command.wall")) {
-            player.sendMessage(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + " §cDazu hast du keine Rechte!");
+            player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix")) + " §cDazu hast du keine Rechte!");
             return true;
         }
 
