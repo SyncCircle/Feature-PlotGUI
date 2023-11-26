@@ -22,8 +22,8 @@ package de.kuchengames.city.gui;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
 import de.kuchengames.city.file.File;
+import de.kuchengames.dependencies.util.ColorUtil;
 import dev.triumphteam.gui.guis.Gui;
-import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -45,7 +45,7 @@ public class PlotPlotsSettingGUI extends Gui {
      * @param page The number of page.
      */
     public PlotPlotsSettingGUI(KuchenCityPlugin plugin, Player player, int page, File.PlotSetting plotSetting) {
-        super(6, ChatColor.translateAlternateColorCodes('&', plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.title", "menus.plots.setting.title")), Collections.emptySet());
+        super(6, ColorUtil.colorizeString(plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.title", "menus.plots.setting.title")), Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;
@@ -86,31 +86,31 @@ public class PlotPlotsSettingGUI extends Gui {
 
         // Sets the icon from the plotSetting.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.setting.icon.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(plotSetting.getIcon())
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.icon.title", "menus.plots.setting.icon.title")))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.icon.title", "menus.plots.setting.icon.title")))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem());
         // Sets the button for rename plot.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.setting.rename.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.rename.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.rename.title", "menus.plots.setting.rename.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.rename.lore", "menus.plots.setting.rename.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.rename.title", "menus.plots.setting.rename.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.rename.lore", "menus.plots.setting.rename.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> {
                     this.plugin.getPlotSettingService().getRenameList().remove(this.player.getUniqueId());
 
                     ScheduledFuture<?> schedule = this.plugin.getScheduler().asyncSchedule(() -> {
                         this.plugin.getPlotSettingService().getRenameList().remove(this.player.getUniqueId());
-                        this.player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.cancel", "menus.plots.rename.cancel")));
+                        this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.cancel", "menus.plots.rename.cancel")));
                     }, 15 * 1000);
                     Map<File.PlotSetting, ScheduledFuture<?>> map = new HashMap<>();
                     map.put(plotSetting, schedule);
                     this.plugin.getPlotSettingService().getRenameList().put(this.player.getUniqueId(), map);
 
                     this.player.closeInventory();
-                    this.player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.progress", "menus.plots.rename.progress")));
+                    this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.progress", "menus.plots.rename.progress")));
         }));
 
         // Sets the button for the previous page.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.setting.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.back_page.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.back_page.title", "menus.plots.setting.back_page.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.back_page.lore", "menus.plots.setting.back_page.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.back_page.title", "menus.plots.setting.back_page.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.back_page.lore", "menus.plots.setting.back_page.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, 1).show()));
 
         List<String> items = this.plugin.getInventoryPlotGuiConfig().getStringList("menus.plots.setting.items");
@@ -124,15 +124,15 @@ public class PlotPlotsSettingGUI extends Gui {
         // Sets the button for the next item page.
         if(items.size() > 12) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.setting.item.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.next_page.material").toUpperCase()))
-                    .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.next_page.title", "menus.plots.setting.item.next_page.title")))
-                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.next_page.lore", "menus.plots.setting.item.next_page.lore")).split("/n"))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.next_page.title", "menus.plots.setting.item.next_page.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.next_page.lore", "menus.plots.setting.item.next_page.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotPlotsSettingGUI(this.plugin, this.player, page +1, plotSetting).show()));
         }
         // Sets the button for the previous item page.
         if(page >= 2) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plots.setting.item.back_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.back_page.material").toUpperCase()))
-                    .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.back_page.title", "menus.plots.setting.item.back_page.title")))
-                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.back_page.lore", "menus.plots.setting.item.back_page.lore")).split("/n"))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.back_page.title", "menus.plots.setting.item.back_page.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.back_page.lore", "menus.plots.setting.item.back_page.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotPlotsSettingGUI(this.plugin, this.player, page -1, plotSetting).show()));
         }
 
@@ -148,8 +148,8 @@ public class PlotPlotsSettingGUI extends Gui {
             // You can customize the item's appearance and behavior here.
             int slot = slots.remove(0);
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(material)
-                    .displayName(ChatColor.translateAlternateColorCodes('&', itemString[1] + " §7(" + (this.player.hasPermission("city.icon." + material.name()) ? "§a✔" : "§c✘") + "§7)"))
-                    .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.lore", "menus.plots.setting.item.lore")).split("/n"))
+                    .displayName(ColorUtil.colorizeString(itemString[1] + " §7(" + (this.player.hasPermission("city.icon." + material.name()) ? "§a✔" : "§c✘") + "§7)"))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plots.setting.item.lore", "menus.plots.setting.item.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> {
                         if(!this.player.hasPermission("city.icon." + material.name())) {
                             return;
@@ -159,7 +159,7 @@ public class PlotPlotsSettingGUI extends Gui {
                         plotSetting.setIcon(material);
                         this.plugin.getPlotSettingService().getPlotSettings().get(player.getUniqueId()).replace(plotSetting.plotId, plotSetting);
                         new PlotPlotsSettingGUI(this.plugin, this.player, page, plotSetting).show();
-                        this.player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.icon.success", "menus.plots.icon.success").replace("%icon%", itemString[1])));
+                        this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.icon.success", "menus.plots.icon.success").replace("%icon%", itemString[1])));
             }));
         }
     }
