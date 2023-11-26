@@ -62,6 +62,7 @@ public class KuchenCityPlugin extends JavaPlugin {
 
         this.scheduler = new xScheduler(this);
 
+        this.saveResource("config.yml", true);
         this.saveDefaultConfig();
         this.saveResource("inventories/inventory-plotgui.yml", true);
         this.saveResource("messages.yml", true);
