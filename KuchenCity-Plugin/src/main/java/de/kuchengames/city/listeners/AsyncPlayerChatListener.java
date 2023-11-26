@@ -21,7 +21,7 @@ package de.kuchengames.city.listeners;
 
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.file.File;
-import net.md_5.bungee.api.ChatColor;
+import de.kuchengames.dependencies.util.ColorUtil;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -49,10 +49,10 @@ public class AsyncPlayerChatListener implements Listener {
             File.PlotSetting plotSetting = map.keySet().stream().toList().get(0);
             ScheduledFuture<?> schedule = map.get(plotSetting);
 
-            if(ChatColor.stripColor(message).equalsIgnoreCase("cancel")) {
+            if(ColorUtil.uncolorizeString(message).equalsIgnoreCase("cancel")) {
                 schedule.cancel(false);
                 this.plugin.getPlotSettingService().getRenameList().remove(player.getUniqueId());
-                player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.cancel", "menus.plots.setting.rename.cancel")));
+                player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.cancel", "menus.plots.setting.rename.cancel")));
                 return;
             }
             if(!schedule.isDone()) {
@@ -62,7 +62,7 @@ public class AsyncPlayerChatListener implements Listener {
 
             plotSetting.setName(message);
             this.plugin.getPlotSettingService().getPlotSettings().get(player.getUniqueId()).replace(plotSetting.plotId, plotSetting);
-            player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.success", "menus.plots.setting.rename.success").replace("%name%", message)));
+            player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.success", "menus.plots.setting.rename.success").replace("%name%", message)));
         }
     }
 }
