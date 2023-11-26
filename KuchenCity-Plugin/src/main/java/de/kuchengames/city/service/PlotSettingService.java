@@ -64,30 +64,33 @@ public class PlotSettingService {
 
         File.PlotSetting[] plotSettings = new Gson().fromJson(file, File.PlotSetting[].class);
         Map<PlotId, File.PlotSetting> plotSettingMap = new HashMap<>();
-        if(plotSettings != null) {
-            boolean isCached = false;
-            Player player = Bukkit.getPlayer(uuid);
 
-            PlotPlayer plotPlayer = player != null ? PlotPlayer.from(player) : null;
-            if(plotPlayer == null) {
-                plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
-                isCached = true;
-            }
+        if(plotSettings == null) {
+            plotSettings = new File.PlotSetting[]{};
+        }
 
-            for(File.PlotSetting plotSetting : plotSettings) {
-                plotSettingMap.put(plotSetting.getPlotId(), plotSetting);
-            }
+        boolean isCached = false;
+        Player player = Bukkit.getPlayer(uuid);
 
-            if(!isCached) {
-                List<Plot> plots = new ArrayList<>(plotPlayer.getPlots());
-                for(Plot plot : plots) {
-                    if(!plotSettingMap.containsKey(plot.getId())) {
-                        plotSettingMap.put(plot.getId(), new File.PlotSetting(plot.getId(), this.getDefaultName(plot.getId()), Material.GRASS_BLOCK));
-                    }
+        PlotPlayer plotPlayer = player != null ? PlotPlayer.from(player) : null;
+        if(plotPlayer == null) {
+            plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(uuid);
+            isCached = true;
+        }
+
+        for(File.PlotSetting plotSetting : plotSettings) {
+            plotSettingMap.put(plotSetting.getPlotId(), plotSetting);
+        }
+
+        if(!isCached) {
+            List<Plot> plots = new ArrayList<>(plotPlayer.getPlots());
+            for(Plot plot : plots) {
+                if(!plotSettingMap.containsKey(plot.getId())) {
+                    plotSettingMap.put(plot.getId(), new File.PlotSetting(plot.getId(), this.getDefaultName(plot.getId()), Material.GRASS_BLOCK));
                 }
-            } else {
-                PlotSquared.platform().playerManager().removePlayer(uuid);
             }
+        } else {
+            PlotSquared.platform().playerManager().removePlayer(uuid);
         }
 
         this.plotSettings.put(uuid, plotSettingMap);
