@@ -44,6 +44,7 @@ subprojects {
     repositories {
         mavenCentral()
         maven { url = uri("https://repo.papermc.io/repository/maven-public/") }
+        maven { url = uri("https://repo.kuchengames.de/repository/maven-snapshots/") }
         maven { url = uri("https://jitpack.io") }
         maven { url = uri("https://repo.papermc.io/repository/maven-public/") }
         mavenLocal()
