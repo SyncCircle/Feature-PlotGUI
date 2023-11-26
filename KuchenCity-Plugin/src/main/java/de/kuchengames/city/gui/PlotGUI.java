@@ -21,8 +21,8 @@ package de.kuchengames.city.gui;
 
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
+import de.kuchengames.dependencies.util.ColorUtil;
 import dev.triumphteam.gui.guis.Gui;
-import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -42,7 +42,7 @@ public class PlotGUI extends Gui {
      * @param player The player for whom the GUI is displayed.
      */
     public PlotGUI(KuchenCityPlugin plugin, Player player) {
-        super(5, ChatColor.translateAlternateColorCodes('&', plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.title", "menus.plotgui.title")), Collections.emptySet());
+        super(5, ColorUtil.colorizeString(plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.title", "menus.plotgui.title")), Collections.emptySet());
         this.disableAllInteractions();
 
         this.plugin = plugin;
@@ -71,32 +71,32 @@ public class PlotGUI extends Gui {
     private void build() {
         // Set item for the 'Members' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.members.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.members.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotMembersGUI(this.plugin, this.player, 1).show()));
 
         // Set item for the 'Plots' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.plots.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.plots.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotPlotsGUI(this.plugin, this.player, 1).show()));
 
         // Set item for the 'Visit' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.visit.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.visit.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotVisitGUI(this.plugin, this.player, 1).show()));
 
         // Set item for the 'Create' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.create.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.title", "menus.plotgui.create.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.lore", "menus.plotgui.create.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.title", "menus.plotgui.create.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.create.lore", "menus.plotgui.create.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotCreateGUI(this.plugin, this.player).show()));
 
         // Set item for the 'Settings' option.
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.settings.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.material")))
-                .displayName(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.title")))
-                .lore(ChatColor.translateAlternateColorCodes('&', this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.lore")).split("/n"))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.lore")).split("/n"))
                 .toItemStack()).flags(ItemFlag.HIDE_ITEM_SPECIFICS).asGuiItem(event -> new PlotSettingsGUI(this.plugin, this.player)));
     }
 
