@@ -79,8 +79,8 @@ public class KuchenCityPlugin extends JavaPlugin {
             this.getLogger().warning("Cannot find Economy Vault Provider");
         }
 
-        getCommand("border").setExecutor(new BorderCommand(this));
-        getCommand("wall").setExecutor(new WallCommand(this));
+        Bukkit.getCommandMap().register(this.getName().toLowerCase(), new BorderCommand(this));
+        Bukkit.getCommandMap().register(this.getName().toLowerCase(), new WallCommand(this));
 
         Bukkit.getPluginManager().registerEvents(new PlayerListener(this), this);
         Bukkit.getPluginManager().registerEvents(new PlayerCommandPreprocessListener(this), this);
