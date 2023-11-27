@@ -37,6 +37,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class PlotVisitGUI extends Gui {
 
@@ -93,12 +95,12 @@ public class PlotVisitGUI extends Gui {
         PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId());
 
         // Create a list with all plots.
-        Collection<Plot> plots = plotPlayer.getPlotAreaAbs().getPlots();
-        for(Plot plot : plots) {
+        List<Plot> plots = new ArrayList<>(plotPlayer.getPlotAreaAbs().getPlots().stream().filter(plot -> plot.getMembers().contains(plotPlayer.getUUID()) || plot.getTrusted().contains(plotPlayer.getUUID())).toList());
+        /*for(Plot plot : plots) {
             if(!plot.getMembers().contains(plotPlayer.getUUID()) && !plot.getTrusted().contains(plotPlayer.getUUID())) {
                 plots.remove(plot);
             }
-        }
+        }*/
 
         // Check and delete items from page -1.
         if(page != 1) {
