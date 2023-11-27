@@ -34,6 +34,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -92,7 +93,7 @@ public class PlotVisitGUI extends Gui {
         PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId());
 
         // Create a list with all plots.
-        List<Plot> plots = new ArrayList<>(plotPlayer.getPlotAreaAbs().getPlots().stream().toList());
+        Collection<Plot> plots = plotPlayer.getPlotAreaAbs().getPlots();
         for(Plot plot : plots) {
             if(!plot.getMembers().contains(plotPlayer.getUUID()) && !plot.getTrusted().contains(plotPlayer.getUUID())) {
                 plots.remove(plot);
