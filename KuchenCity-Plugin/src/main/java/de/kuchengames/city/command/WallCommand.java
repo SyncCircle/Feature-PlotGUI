@@ -28,7 +28,9 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-public class WallCommand implements CommandExecutor {
+import java.util.List;
+
+public class WallCommand extends Command {
 
     private KuchenCityPlugin plugin;
 
@@ -38,6 +40,8 @@ public class WallCommand implements CommandExecutor {
      * @param plugin The main plugin to which this command belongs.
      */
     public WallCommand(KuchenCityPlugin plugin) {
+        super("wall");
+        this.setAliases(List.of("wand"));
         this.plugin = plugin;
     }
 
@@ -45,13 +49,12 @@ public class WallCommand implements CommandExecutor {
      * Executes the "/wall" command to open a specific graphical user interface (GUI).
      *
      * @param sender  The command sender (usually a player).
-     * @param command The executed command.
      * @param label   The command label.
      * @param args    The command arguments.
      * @return True if the command was executed successfully, otherwise false.
      */
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+    public boolean execute(@NotNull CommandSender sender, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
             return true;
         }

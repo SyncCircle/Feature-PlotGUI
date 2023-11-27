@@ -28,7 +28,10 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-public class BorderCommand implements CommandExecutor {
+import java.util.ArrayList;
+import java.util.List;
+
+public class BorderCommand extends Command {
 
     private KuchenCityPlugin plugin;
 
@@ -38,6 +41,8 @@ public class BorderCommand implements CommandExecutor {
      * @param plugin The main plugin to which this command belongs.
      */
     public BorderCommand(KuchenCityPlugin plugin) {
+        super("border");
+        this.setAliases(List.of("rand"));
         this.plugin = plugin;
     }
 
@@ -45,13 +50,12 @@ public class BorderCommand implements CommandExecutor {
      * Executes the "/border" command to open a specific graphical user interface (GUI).
      *
      * @param sender  The command sender (usually a player).
-     * @param command The executed command.
      * @param label   The command label.
      * @param args    The command arguments.
      * @return True if the command was executed successfully, otherwise false.
      */
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+    public boolean execute(@NotNull CommandSender sender, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
             return true;
         }
