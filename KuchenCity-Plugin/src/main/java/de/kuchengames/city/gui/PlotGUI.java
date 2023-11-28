@@ -97,7 +97,7 @@ public class PlotGUI extends Gui {
         this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.plotgui.settings.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.material")))
                 .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.title")))
                 .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.plotgui.settings.lore")).split("/n"))
-                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotSettingsGUI(this.plugin, this.player)));
+                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotSettingsGUI(this.plugin, this.player).show()));
     }
 
     public void show() {
