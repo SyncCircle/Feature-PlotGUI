@@ -141,6 +141,54 @@ menus:
       slot: 21
   settings:
     title: '&cSettings'
+    biome:
+      title: '&aBiome'
+      lore: 'Set a other biome to you plot.'
+      material: 'GRASS_BLOCK'
+    interaction:
+      title: '&bInteractions'
+      lore: 'Set which blocks other players can interact.'
+      material: 'OAK_DOOR'
+    plot-title:
+      title: '&6Title'
+      lore: 'Set plot title active or inactive and the text.'
+      material: 'OAK_HANGING_SIGN'
+    border:
+      title: '&7Border'
+      lore: 'Set plot border.'
+      material: 'STONE_BRICK_SLAB'
+    wall:
+      title: '&9Wall'
+      lore: 'Set plot wall.'
+      material: 'BRICKS'
+    flags:
+      title: '&cFlags'
+      lore: 'Set plot flags.'
+      material: 'REDSTONE'
+    back_page:
+      title: '&6Back Page'
+      lore: 'Click to go to the back page.'
+      material: 'ARROW'
+      slot: 21
+    inventories:
+      biome:
+        title: '&aBiome'
+        lore: 'Click to set the biome.'
+        items:
+          # '     Biome      ;  Material ;   Item-Title   '
+          # 'minecraft:plains;GRASS_BLOCK;Minecraft Plains'
+          - 'minecraft:plains;GRASS_BLOCK;Minecraft Plains'
+          - 'minecraft:swamp;MUD;Minecraft Swamp'
+        next_page:
+          title: '&6Next Page'
+          lore: 'Click to go to the next page.'
+          material: 'ARROW'
+          slot: 50
+        back_page:
+          title: '&6Back Page'
+          lore: 'Click to go to the back page.'
+          material: 'ARROW'
+          slot: 48
   wall:
     title: '&bWall'
     lore: 'Left click to set.'
