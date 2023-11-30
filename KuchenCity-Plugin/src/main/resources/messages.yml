@@ -23,3 +23,7 @@ menus:
       success: '&7Your plot has been successfully renamed to %name%&7.'
     icon:
       success: '&7Plot icon changed to %icon%.'
+  settings:
+    inventories:
+      biome:
+        success: '&7The plot biome has been changed to &a%biome%&7. Reconnect to see changes.'
