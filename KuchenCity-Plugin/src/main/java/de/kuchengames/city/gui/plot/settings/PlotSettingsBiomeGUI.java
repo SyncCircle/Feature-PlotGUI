@@ -26,20 +26,16 @@ import com.sk89q.worldedit.world.biome.BiomeType;
 import com.sk89q.worldedit.world.biome.BiomeTypes;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
-import de.kuchengames.city.builder.SkullBuilder;
-import de.kuchengames.city.gui.*;
+import de.kuchengames.city.gui.PlotSettingsGUI;
 import de.kuchengames.dependencies.util.ColorUtil;
-import dev.triumphteam.gui.components.InteractionModifier;
 import dev.triumphteam.gui.guis.Gui;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 public class PlotSettingsBiomeGUI extends Gui {
 
