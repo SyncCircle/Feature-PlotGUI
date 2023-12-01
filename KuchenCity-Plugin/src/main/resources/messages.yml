@@ -27,3 +27,5 @@ menus:
     inventories:
       biome:
         success: '&7The plot biome has been changed to &a%biome%&7. Reconnect to see changes.'
+      interaction:
+        success: '&7The plot flag was updated and add/remove &a%block%&7.'

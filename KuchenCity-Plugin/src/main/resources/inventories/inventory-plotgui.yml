@@ -189,6 +189,24 @@ menus:
           lore: 'Click to go to the back page.'
           material: 'ARROW'
           slot: 48
+      interaction:
+        title: '&aBiome'
+        lore: 'Click to set a block intractable./n&7Active: %active%'
+        items:
+          # '  Material ;   Item-Title   '
+          # 'GRASS_BLOCK;Minecraft Plains'
+          - 'OAK_DOOR;Oak Door'
+          - 'STONE_BUTTON;Stone Button'
+        next_page:
+          title: '&6Next Page'
+          lore: 'Click to go to the next page.'
+          material: 'ARROW'
+          slot: 50
+        back_page:
+          title: '&6Back Page'
+          lore: 'Click to go to the back page.'
+          material: 'ARROW'
+          slot: 48
   wall:
     title: '&bWall'
     lore: 'Left click to set.'
