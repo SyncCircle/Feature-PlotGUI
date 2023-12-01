@@ -23,12 +23,10 @@ import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.gui.BorderGUI;
 import de.kuchengames.dependencies.util.ColorUtil;
 import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class BorderCommand extends Command {
