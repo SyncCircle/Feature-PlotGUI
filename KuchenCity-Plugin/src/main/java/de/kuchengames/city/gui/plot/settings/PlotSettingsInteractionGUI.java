@@ -122,7 +122,8 @@ public class PlotSettingsInteractionGUI extends Gui {
             String[] interactionString = interaction.split(";");
             Material material = Material.valueOf(interactionString[0].toUpperCase());
 
-            List<BlockTypeWrapper> blockTypes = new ArrayList<>(plot.getFlag(UseFlag.class));
+            // Create a list from all set blocks in use flag.
+            List<BlockTypeWrapper> blockTypes = new ArrayList<>(plot.getFlag(GlobalFlagContainer.getInstance().getFlag(UseFlag.class)));
             BlockTypeWrapper blockType = BlockTypeWrapper.get(BlockTypes.get(material.name().toLowerCase()));
 
             // Create a GUI item for the material with a click event.
@@ -144,7 +145,7 @@ public class PlotSettingsInteractionGUI extends Gui {
                 } else {
                     plot.removeFlag(UseFlag.class);
                 }
-                new PlotSettingsInteractionGUI(this.plugin, this.player, 1).show();
+                new PlotSettingsInteractionGUI(this.plugin, this.player, page).show();
 
                 // Send feedback message that the flag is changed.
                 this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.settings.inventories.interaction.success", "menus.settings.inventories.interaction.success").replace("%block%", interactionString[1])));
