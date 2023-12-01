@@ -144,8 +144,7 @@ public class PlotSettingsInteractionGUI extends Gui {
                 } else {
                     plot.removeFlag(UseFlag.class);
                 }
-
-                // UPDATE INV!!!!
+                new PlotSettingsInteractionGUI(this.plugin, this.player, 1).show();
 
                 // Send feedback message that the flag is changed.
                 this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.settings.inventories.interaction.success", "menus.settings.inventories.interaction.success").replace("%block%", interactionString[1])));
