@@ -22,6 +22,7 @@ package de.kuchengames.city.gui;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
 import de.kuchengames.city.gui.plot.settings.PlotSettingsBiomeGUI;
+import de.kuchengames.city.gui.plot.settings.PlotSettingsInteractionGUI;
 import de.kuchengames.dependencies.util.ColorUtil;
 import dev.triumphteam.gui.guis.Gui;
 import org.bukkit.Material;
@@ -95,7 +96,7 @@ public class PlotSettingsGUI extends Gui {
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.interaction.material")))
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.interaction.title", "menus.settings.interaction.title")))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.interaction.lore", "menus.settings.interaction.lore")).split("/n"))
-                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotSettingsInteractionGUI(this.plugin, this.player, 1).show()));
         }
         if(this.player.hasPermission("plots.set.flag.titles") || this.player.hasPermission("plots.set.flag.plot-title")) {
             int slot = slots.remove(0);
