@@ -43,8 +43,6 @@ import java.io.File;
  */
 public class KuchenCityPlugin extends JavaPlugin {
 
-    public static LegacyComponentSerializer cs = LegacyComponentSerializer.builder().character('&').hexCharacter('#').build();
-
     private Economy economy;
 
     private File inventoryPlotGuiConfigFile;

@@ -125,8 +125,14 @@ public class PlotSettingsTitleGUI extends Gui {
             this.player.closeInventory();
             this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.settings.inventories.change.progress", "menus.settings.inventories.change.progress")));
         }));
-
-
+        this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.plot-title.reset.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.plot-title.reset.material")))
+                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.plot-title.reset.title", "menus.settings.inventories.plot-title.reset.title")))
+                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.plot-title.reset.lore", "menus.settings.inventories.plot-title.reset.lore")).split("/n"))
+                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
+                    plot.removeFlag(GlobalFlagContainer.getInstance().getFlag(PlotTitleFlag.class));
+                    this.player.closeInventory();
+                    this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.settings.inventories.reset.success", "menus.settings.inventories.reset.success")));
+        }));
     }
 
     public void show() {
