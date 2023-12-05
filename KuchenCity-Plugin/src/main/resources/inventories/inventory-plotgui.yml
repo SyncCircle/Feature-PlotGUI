@@ -230,6 +230,11 @@ menus:
           lore: '&7Click to edit the plot title.'
           material: 'ANVIL'
           slot: 14
+        reset:
+          title: '&6Reset title'
+          lore: '&7Click to reset the plot title.'
+          material: 'BARRIER'
+          slot: 15
   wall:
     title: '&bWall'
     lore: 'Left click to set.'

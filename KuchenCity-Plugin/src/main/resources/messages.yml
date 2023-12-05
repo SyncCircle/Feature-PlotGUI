@@ -33,3 +33,5 @@ menus:
         progress: '&7Set a new title for your plot. Type &cCANCEL &7to cancel.'
         cancel: '&7Setting a new title was canceled.'
         success: '&7Your plot title has been successfully changed to %title%&7.'
+      reset:
+        success: '&7Your plot title was reset.'
