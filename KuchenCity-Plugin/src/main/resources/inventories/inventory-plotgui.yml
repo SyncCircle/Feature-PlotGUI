@@ -190,7 +190,7 @@ menus:
           material: 'ARROW'
           slot: 48
       interaction:
-        title: '&aBiome'
+        title: '&6Interactions'
         lore: 'Click to set a block intractable./n&7Active: %active%'
         items:
           # '  Material ;   Item-Title   '
@@ -207,6 +207,29 @@ menus:
           lore: 'Click to go to the back page.'
           material: 'ARROW'
           slot: 48
+      plot-title:
+        title: '&fPlot title'
+        lore: 'Click configure the plot title.'
+        back_page:
+          title: '&6Back Page'
+          lore: 'Click to go to the back page.'
+          material: 'ARROW'
+          slot: 21
+        description-item:
+          title: 'Plot-Title'
+          lore: '&7Title: %title%'
+          material: 'OAK_SIGN'
+          slot: 11
+          none_custom_title: 'No custom title is set.'
+        button:
+          title: '&7State: %state%'
+          lore: 'Click to change the showing of the plot title.'
+          slot: 12
+        change:
+          title: '&6Change title'
+          lore: '&7Click to edit the plot title.'
+          material: 'ANVIL'
+          slot: 14
   wall:
     title: '&bWall'
     lore: 'Left click to set.'
