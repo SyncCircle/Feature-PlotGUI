@@ -36,11 +36,13 @@ import java.util.concurrent.ScheduledFuture;
 
 public class PlotSettingService {
 
-    private KuchenCityPlugin plugin;
+    private final KuchenCityPlugin plugin;
 
-    private Map<UUID, Map<PlotId, File.PlotSetting>> plotSettings = new HashMap<>();
+    private final Map<UUID, Map<PlotId, File.PlotSetting>> plotSettings = new HashMap<>();
 
-    private Map<UUID, Map<File.PlotSetting, ScheduledFuture<?>>> renameList = new HashMap<>();
+    private final Map<UUID, Map<File.PlotSetting, ScheduledFuture<?>>> renameList = new HashMap<>();
+
+    private final Map<UUID, Map<PlotId, ScheduledFuture<?>>> plotTitleChangeList = new HashMap<>();
 
     public PlotSettingService(KuchenCityPlugin plugin) {
         this.plugin = plugin;
@@ -144,5 +146,9 @@ public class PlotSettingService {
 
     public Map<UUID, Map<File.PlotSetting, ScheduledFuture<?>>> getRenameList() {
         return renameList;
+    }
+
+    public Map<UUID, Map<PlotId, ScheduledFuture<?>>> getPlotTitleChangeList() {
+        return plotTitleChangeList;
     }
 }
