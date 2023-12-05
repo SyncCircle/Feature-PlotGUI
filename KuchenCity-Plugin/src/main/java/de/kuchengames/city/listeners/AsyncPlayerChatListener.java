@@ -19,6 +19,12 @@
 
 package de.kuchengames.city.listeners;
 
+import com.plotsquared.core.PlotSquared;
+import com.plotsquared.core.plot.Plot;
+import com.plotsquared.core.plot.PlotId;
+import com.plotsquared.core.plot.PlotTitle;
+import com.plotsquared.core.plot.flag.GlobalFlagContainer;
+import com.plotsquared.core.plot.flag.implementations.PlotTitleFlag;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.file.File;
 import de.kuchengames.dependencies.util.ColorUtil;
@@ -63,6 +69,30 @@ public class AsyncPlayerChatListener implements Listener {
             plotSetting.setName(message);
             this.plugin.getPlotSettingService().getPlotSettings().get(player.getUniqueId()).replace(plotSetting.plotId, plotSetting);
             player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.plots.rename.success", "menus.plots.setting.rename.success").replace("%name%", message)));
+            return;
+        }
+        if(this.plugin.getPlotSettingService().getPlotTitleChangeList().containsKey(player.getUniqueId())) {
+            event.setCancelled(true);
+            String message = event.getMessage();
+
+            Map<PlotId, ScheduledFuture<?>> map = this.plugin.getPlotSettingService().getPlotTitleChangeList().get(player.getUniqueId());
+            Plot plot = PlotSquared.platform().plotAreaManager().getPlotArea(PlotSquared.platform().playerManager().getPlayerIfExists(player.getUniqueId()).getLocation()).getPlot(map.keySet().stream().toList().get(0));
+            ScheduledFuture<?> schedule = map.get(plot.getId());
+
+            if(ColorUtil.uncolorizeString(message).equalsIgnoreCase("cancel")) {
+                schedule.cancel(false);
+                this.plugin.getPlotSettingService().getPlotTitleChangeList().remove(player.getUniqueId());
+                player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.settings.inventories.change.cancel", "menus.settings.inventories.change.cancel")));
+                return;
+            }
+            if(!schedule.isDone()) {
+                schedule.cancel(false);
+                this.plugin.getPlotSettingService().getPlotTitleChangeList().remove(player.getUniqueId());
+            }
+
+
+            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(PlotTitleFlag.class).createFlagInstance(new PlotTitle(ColorUtil.convertLegacyToMiniMessage(message), "")));
+            player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.settings.inventories.change.success", "menus.settings.inventories.change.success").replace("%title%", ColorUtil.colorizeString(message))));
         }
     }
 }
