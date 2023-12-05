@@ -23,6 +23,7 @@ import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
 import de.kuchengames.city.gui.plot.settings.PlotSettingsBiomeGUI;
 import de.kuchengames.city.gui.plot.settings.PlotSettingsInteractionGUI;
+import de.kuchengames.city.gui.plot.settings.PlotSettingsTitleGUI;
 import de.kuchengames.dependencies.util.ColorUtil;
 import dev.triumphteam.gui.guis.Gui;
 import org.bukkit.Material;
@@ -103,7 +104,7 @@ public class PlotSettingsGUI extends Gui {
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.plot-title.material")))
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.plot-title.title", "menus.settings.plot-title.title")))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.plot-title.lore", "menus.settings.plot-title.lore")).split("/n"))
-                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotSettingsTitleGUI(this.plugin, this.player).show()));
         }
         if(this.player.hasPermission("city.command.border")) {
             int slot = slots.remove(0);
