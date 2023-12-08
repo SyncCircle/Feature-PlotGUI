@@ -209,7 +209,6 @@ menus:
           slot: 48
       plot-title:
         title: '&fPlot title'
-        lore: 'Click configure the plot title.'
         back_page:
           title: '&6Back Page'
           lore: 'Click to go to the back page.'
@@ -235,6 +234,24 @@ menus:
           lore: '&7Click to reset the plot title.'
           material: 'BARRIER'
           slot: 15
+      flag:
+        title: '&cFlags'
+        back_page:
+          title: '&6Back Page'
+          lore: 'Click to go to the back page.'
+          material: 'ARROW'
+          slot: 48
+        pvp:
+          description-item:
+            title: '&cPvp Flag'
+            lore: 'Set if can players attack players.'
+            material: 'SHIELD'
+            slot: 11
+          button:
+            title: '&7State: %state%'
+            lore: 'Click to change the value of the pvp flag.'
+            material: 'SHIELD'
+            slot: 11
   wall:
     title: '&bWall'
     lore: 'Left click to set.'
