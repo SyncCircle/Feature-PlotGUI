@@ -22,6 +22,7 @@ package de.kuchengames.city.gui;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
 import de.kuchengames.city.gui.plot.settings.PlotSettingsBiomeGUI;
+import de.kuchengames.city.gui.plot.settings.PlotSettingsFlagGUI;
 import de.kuchengames.city.gui.plot.settings.PlotSettingsInteractionGUI;
 import de.kuchengames.city.gui.plot.settings.PlotSettingsTitleGUI;
 import de.kuchengames.dependencies.util.ColorUtil;
@@ -120,11 +121,13 @@ public class PlotSettingsGUI extends Gui {
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.wall.lore", "menus.settings.wall.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new WallGUI(this.plugin, this.player, 1).show()));
         }
-        int slot = slots.remove(0);
-        this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.flags.material")))
-                .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.flags.title", "menus.settings.flags.title")))
-                .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.flags.lore", "menus.settings.flags.lore")).split("/n"))
-                .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotGUI(this.plugin, this.player).show()));
+        if(this.player.hasPermission("plots.flag")) {
+            int slot = slots.remove(0);
+            this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.flags.material")))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.flags.title", "menus.settings.flags.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.flags.lore", "menus.settings.flags.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> new PlotSettingsFlagGUI(this.plugin, this.player).show()));
+        }
     }
 
     public void show() {
