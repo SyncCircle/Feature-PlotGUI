@@ -67,18 +67,6 @@ public class PlotSettingsTitleGUI extends Gui {
     }
 
     private void build() {
-        List<Integer> slots = new ArrayList<>();
-
-        // List all usable slots.
-        int width = 9;
-        int rows = 6;
-        for (int row = 1; row < rows - 1; row++) {
-            for (int column = 1; column < width - 1; column++) {
-                int slotIndex = row * width + column;
-                slots.add(slotIndex);
-            }
-        }
-
         // Define plotplayer.
         PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId());
         Plot plot = plotPlayer.getCurrentPlot();
