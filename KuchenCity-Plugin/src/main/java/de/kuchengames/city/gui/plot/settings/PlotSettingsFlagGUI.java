@@ -23,8 +23,7 @@ import com.plotsquared.core.PlotSquared;
 import com.plotsquared.core.player.PlotPlayer;
 import com.plotsquared.core.plot.Plot;
 import com.plotsquared.core.plot.flag.GlobalFlagContainer;
-import com.plotsquared.core.plot.flag.implementations.PvpFlag;
-import com.plotsquared.core.plot.flag.implementations.TitlesFlag;
+import com.plotsquared.core.plot.flag.implementations.*;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
 import de.kuchengames.city.gui.PlotSettingsGUI;
@@ -34,9 +33,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 
 public class PlotSettingsFlagGUI extends Gui {
 
@@ -60,10 +57,10 @@ public class PlotSettingsFlagGUI extends Gui {
         this.setItem(7, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
         this.setItem(9, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
         this.setItem(17, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
-        this.setItem(36, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
-        this.setItem(44, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
-        this.setItem(46, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
-        this.setItem(52, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(27, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(35, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(37, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
+        this.setItem(43, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).displayName("").toItemStack()).flags(ItemFlag.values()).asGuiItem());
 
         this.build();
     }
@@ -87,19 +84,110 @@ public class PlotSettingsFlagGUI extends Gui {
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pvp.description-item.title", "menus.settings.inventories.flag.pvp.description-item.title")))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pvp.description-item.lore", "menus.settings.inventories.flag.pvp.description-item.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.values()).asGuiItem());
-            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.pvp.button.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pvp.button.material").toUpperCase()))
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.pvp.button.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(pvpFlagValue ? Material.LIME_DYE : Material.RED_DYE)
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pvp.button.title", "menus.settings.inventories.flag.pvp.button.title").replace("%state%", pvpFlagValue ? "&a✔" : "&c✖")))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pvp.button.lore", "menus.settings.inventories.flag.pvp.button.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
                         if(!pvpFlagValue) {
                             plot.setFlag(GlobalFlagContainer.getInstance().getFlag(PvpFlag.class).createFlagInstance(true));
                         } else {
-                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(PvpFlag.class).createFlagInstance(false ));
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(PvpFlag.class).createFlagInstance(false));
                         }
+                        new PlotSettingsFlagGUI(this.plugin, this.player).show();
             }));
         }
-
-
+        if(this.player.hasPermission("plots.set.flag.redstone.*")) {
+            boolean redstoneFlagValue = plot.getFlag(GlobalFlagContainer.getInstance().getFlag(RedstoneFlag.class));
+            System.out.println(redstoneFlagValue);
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.redstone.description-item.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.redstone.description-item.material").toUpperCase()))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.redstone.description-item.title", "menus.settings.inventories.flag.redstone.description-item.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.redstone.description-item.lore", "menus.settings.inventories.flag.redstone.description-item.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem());
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.redstone.button.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(redstoneFlagValue ? Material.LIME_DYE : Material.RED_DYE)
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.redstone.button.title", "menus.settings.inventories.flag.redstone.button.title").replace("%state%", redstoneFlagValue ? "&a✔" : "&c✖")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.redstone.button.lore", "menus.settings.inventories.flag.redstone.button.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
+                        if(!redstoneFlagValue) {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(RedstoneFlag.class).createFlagInstance(true));
+                        } else {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(RedstoneFlag.class).createFlagInstance(false));
+                        }
+                        new PlotSettingsFlagGUI(this.plugin, this.player).show();
+            }));
+        }
+        if(this.player.hasPermission("plots.set.flag.pve.*")) {
+            boolean pveFlagValue = plot.getFlag(GlobalFlagContainer.getInstance().getFlag(PveFlag.class));
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.pve.description-item.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pve.description-item.material").toUpperCase()))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pve.description-item.title", "menus.settings.inventories.flag.pve.description-item.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pve.description-item.lore", "menus.settings.inventories.flag.pve.description-item.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem());
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.pve.button.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(pveFlagValue ? Material.LIME_DYE : Material.RED_DYE)
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pve.button.title", "menus.settings.inventories.flag.pve.button.title").replace("%state%", pveFlagValue ? "&a✔" : "&c✖")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.pve.button.lore", "menus.settings.inventories.flag.pve.button.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
+                        if(!pveFlagValue) {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(PveFlag.class).createFlagInstance(true));
+                        } else {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(PveFlag.class).createFlagInstance(false));
+                        }
+                        new PlotSettingsFlagGUI(this.plugin, this.player).show();
+            }));
+        }
+        if(this.player.hasPermission("plots.set.flag.fly.*")) {
+            FlyFlag.FlyStatus flyFlag = plot.getFlag(GlobalFlagContainer.getInstance().getFlag(FlyFlag.class));
+            boolean flyFlagValue = flyFlag == FlyFlag.FlyStatus.ENABLED;
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.fly.description-item.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.fly.description-item.material").toUpperCase()))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.fly.description-item.title", "menus.settings.inventories.flag.fly.description-item.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.fly.description-item.lore", "menus.settings.inventories.flag.fly.description-item.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem());
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.fly.button.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(flyFlagValue ? Material.LIME_DYE : Material.RED_DYE)
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.fly.button.title", "menus.settings.inventories.flag.fly.button.title").replace("%state%", flyFlagValue ? "&a✔" : "&c✖")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.fly.button.lore", "menus.settings.inventories.flag.fly.button.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
+                        if(!flyFlagValue) {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(FlyFlag.class).createFlagInstance(FlyFlag.FlyStatus.ENABLED));
+                        } else {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(FlyFlag.class).createFlagInstance(FlyFlag.FlyStatus.DISABLED));
+                        }
+                        new PlotSettingsFlagGUI(this.plugin, this.player).show();
+            }));
+        }
+        if(this.player.hasPermission("plots.set.flag.explosion.*")) {
+            boolean explosionFlagValue = plot.getFlag(GlobalFlagContainer.getInstance().getFlag(ExplosionFlag.class));
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.explosion.description-item.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.explosion.description-item.material").toUpperCase()))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.explosion.description-item.title", "menus.settings.inventories.flag.explosion.description-item.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.explosion.description-item.lore", "menus.settings.inventories.flag.explosion.description-item.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem());
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.explosion.button.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(explosionFlagValue ? Material.LIME_DYE : Material.RED_DYE)
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.explosion.button.title", "menus.settings.inventories.flag.explosion.button.title").replace("%state%", explosionFlagValue ? "&a✔" : "&c✖")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.explosion.button.lore", "menus.settings.inventories.flag.explosion.button.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
+                        if(!explosionFlagValue) {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(ExplosionFlag.class).createFlagInstance(true));
+                        } else {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(ExplosionFlag.class).createFlagInstance(false));
+                        }
+                        new PlotSettingsFlagGUI(this.plugin, this.player).show();
+            }));
+        }
+        if(this.player.hasPermission("plots.set.flag.vehicle-use.*")) {
+            boolean vehicleUseFlagValue = plot.getFlag(GlobalFlagContainer.getInstance().getFlag(VehicleUseFlag.class));
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.vehicle-use.description-item.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.vehicle-use.description-item.material").toUpperCase()))
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.vehicle-use.description-item.title", "menus.settings.inventories.flag.vehicle-use.description-item.title")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.vehicle-use.description-item.lore", "menus.settings.inventories.flag.vehicle-use.description-item.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem());
+            this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.flag.vehicle-use.button.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(vehicleUseFlagValue ? Material.LIME_DYE : Material.RED_DYE)
+                    .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.vehicle-use.button.title", "menus.settings.inventories.flag.vehicle-use.button.title").replace("%state%", vehicleUseFlagValue ? "&a✔" : "&c✖")))
+                    .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.flag.vehicle-use.button.lore", "menus.settings.inventories.flag.vehicle-use.button.lore")).split("/n"))
+                    .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
+                        if(!vehicleUseFlagValue) {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(VehicleUseFlag.class).createFlagInstance(true));
+                        } else {
+                            plot.setFlag(GlobalFlagContainer.getInstance().getFlag(VehicleUseFlag.class).createFlagInstance(false));
+                        }
+                        new PlotSettingsFlagGUI(this.plugin, this.player).show();
+            }));
+        }
     }
 
     public void show() {
