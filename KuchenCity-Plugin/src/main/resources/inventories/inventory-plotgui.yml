@@ -240,18 +240,67 @@ menus:
           title: '&6Back Page'
           lore: 'Click to go to the back page.'
           material: 'ARROW'
-          slot: 48
+          slot: 39
         pvp:
           description-item:
-            title: '&cPvp Flag'
+            title: '&cPvp flag'
             lore: 'Set if can players attack players.'
             material: 'SHIELD'
             slot: 11
           button:
             title: '&7State: %state%'
             lore: 'Click to change the value of the pvp flag.'
-            material: 'SHIELD'
-            slot: 11
+            slot: 12
+        redstone:
+          description-item:
+            title: '&dRedstone flag'
+            lore: 'Set if redstone have function.'
+            material: 'REDSTONE'
+            slot: 14
+          button:
+            title: '&7State: %state%'
+            lore: 'Click to change the value of the redstone flag.'
+            slot: 15
+        pve:
+          description-item:
+            title: '&6Pve flag'
+            lore: 'Set if can players attack entities.'
+            material: 'DIAMOND_SWORD'
+            slot: 20
+          button:
+            title: '&7State: %state%'
+            lore: 'Click to change the value of the pve flag.'
+            slot: 21
+        fly:
+          description-item:
+            title: '&fFly flag'
+            lore: 'Set if players can fly.'
+            material: 'FEATHER'
+            slot: 23
+          button:
+            title: '&7State: %state%'
+            lore: 'Click to change the value of the fly flag.'
+            slot: 24
+        explosion:
+          description-item:
+            title: '&3Explosion flag'
+            lore: 'Set if tnt can explode.'
+            material: 'TNT'
+            slot: 29
+          button:
+            title: '&7State: %state%'
+            lore: 'Click to change the value of the explosion flag.'
+            slot: 30
+        vehicle-use:
+          description-item:
+            title: '&3Vehicle-use flag'
+            lore: 'Set if players enter vehicles.'
+            material: 'MINECART'
+            slot: 32
+          button:
+            title: '&7State: %state%'
+            lore: 'Click to change the value of the vehicle-use flag.'
+            slot: 33
   wall:
     title: '&bWall'
     lore: 'Left click to set.'
