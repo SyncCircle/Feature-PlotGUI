@@ -27,13 +27,16 @@ import com.sk89q.worldedit.world.biome.BiomeTypes;
 import de.kuchengames.city.KuchenCityPlugin;
 import de.kuchengames.city.builder.ItemBuilder;
 import de.kuchengames.city.gui.PlotSettingsGUI;
+import de.kuchengames.city.util.StringUtil;
 import de.kuchengames.dependencies.util.ColorUtil;
 import dev.triumphteam.gui.guis.Gui;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -84,17 +87,17 @@ public class PlotSettingsBiomeGUI extends Gui {
         PlotPlayer plotPlayer = PlotSquared.platform().playerManager().getPlayerIfExists(this.player.getUniqueId());
         Plot plot = plotPlayer.getCurrentPlot();
 
-        List<String> biomes = this.plugin.getInventoryPlotGuiConfig().getStringList("menus.settings.inventories.biome.items");
+        List<BiomeType> biomeTypes = new ArrayList<>(BiomeTypes.values());
 
         // Check and delete items from page-1.
         if(page != 1) {
             for(int i = 0; i < 28 * (page -1); i++) {
-                biomes.remove(0);
+                biomeTypes.remove(0);
             }
         }
 
         // Sets the button for the next page.
-        if(biomes.size() > 28) {
+        if(biomeTypes.size() > 28) {
             this.setItem(this.plugin.getInventoryPlotGuiConfig().getInt("menus.settings.inventories.biome.next_page.slot"), dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(Material.valueOf(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.biome.next_page.material").toUpperCase()))
                     .displayName(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.biome.next_page.title", "menus.settings.inventories.biome.next_page.title")))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.biome.next_page.lore", "menus.settings.inventories.biome.next_page.lore")).split("/n"))
@@ -112,28 +115,37 @@ public class PlotSettingsBiomeGUI extends Gui {
             }
         }));
 
-        for(String biome : biomes) {
+        List<String> biomeWithoutMaterial = new ArrayList<>();
+        for(BiomeType biomeType : biomeTypes) {
             if(slots.isEmpty()) {
                 break;
             }
-
-            String[] biomeString = biome.split(";");
-            BiomeType biomeType = BiomeTypes.get(biomeString[0]);
-            Material material = Material.valueOf(biomeString[1].toUpperCase());
+            String biomeIdWithoutPrefix = biomeType.getId().split(":")[1];
+            if(!this.player.hasPermission("plots.set.biome." + biomeIdWithoutPrefix)) {
+                return;
+            }
+            Material material = Material.matchMaterial(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.biome.items." + biomeIdWithoutPrefix, "menus.settings.inventories.biome.items." + biomeIdWithoutPrefix).toUpperCase());
+            if(material == null) {
+                material = Material.GRASS_BLOCK;
+                biomeWithoutMaterial.add(biomeIdWithoutPrefix);
+            }
 
             // Create a GUI item for the material with a click event.
             // You can customize the item's appearance and behavior here.
             int slot = slots.remove(0);
             this.setItem(slot, dev.triumphteam.gui.builder.item.ItemBuilder.from(new ItemBuilder(material)
-                    .displayName(ColorUtil.colorizeString(biomeString[2]))
+                    .displayName(StringUtil.toPascalCase(biomeIdWithoutPrefix))
                     .lore(ColorUtil.colorizeString(this.plugin.getInventoryPlotGuiConfig().getString("menus.settings.inventories.biome.lore", "menus.settings.inventories.biome.lore")).split("/n"))
                     .toItemStack()).flags(ItemFlag.values()).asGuiItem(event -> {
                 // Set plot biome.
                 plot.getPlotModificationManager().setBiome(biomeType, () -> {});
 
-                // Send feedback message that the biome is changed.
-                this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.settings.inventories.biome.success", "menus.settings.inventories.biome.success").replace("%biome%", biomeType.getId())));
+                // Send feedback message that the biome changed.
+                this.player.sendMessage(ColorUtil.colorizeString(this.plugin.getConfig().getString("plugin_prefix", "plugin_prefix") + this.plugin.getMessagesConfig().getString("menus.settings.inventories.biome.success", "menus.settings.inventories.biome.success").replace("%biome%", StringUtil.toPascalCase(biomeIdWithoutPrefix))));
             }));
+        }
+        if(!biomeWithoutMaterial.isEmpty()) {
+            Bukkit.getConsoleSender().sendMessage("§c" + this.player.getName() + " (" + this.player.getUniqueId() + ") have open the biome inventory and the following biome aren't set in inventory-plotgui.yml...\n§c" + biomeWithoutMaterial);
         }
     }
 
