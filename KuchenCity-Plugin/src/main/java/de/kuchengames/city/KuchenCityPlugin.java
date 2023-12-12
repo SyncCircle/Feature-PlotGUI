@@ -20,12 +20,13 @@
 package de.kuchengames.city;
 
 import com.plotsquared.core.PlotAPI;
+import com.sk89q.worldedit.world.biome.BiomeType;
+import com.sk89q.worldedit.world.biome.BiomeTypes;
 import de.kuchengames.city.command.BorderCommand;
 import de.kuchengames.city.command.WallCommand;
 import de.kuchengames.city.listeners.*;
 import de.kuchengames.city.performance.xScheduler;
 import de.kuchengames.city.service.PlotSettingService;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -92,6 +93,15 @@ public class KuchenCityPlugin extends JavaPlugin {
         new PlotAPI().registerListener(new PlotDeleteListener(this));
 
         this.getLogger().info("City Plugin enabled.");
+
+        for(BiomeType biomeType : BiomeTypes.values()) {
+            String biomeIdWithoutPrefix = biomeType.getId().split(":")[1];
+            if(this.getInventoryPlotGuiConfig().getString("menus.settings.inventories.biome.items." + biomeIdWithoutPrefix.toLowerCase()) == null) {
+                this.getInventoryPlotGuiConfig().set("menus.settings.inventories.biome.items." + biomeIdWithoutPrefix, "GRASS_BLOCK");
+            }
+        }
+
+        this.reload();
     }
 
     public boolean reload() {
