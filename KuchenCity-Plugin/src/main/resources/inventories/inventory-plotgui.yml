@@ -175,10 +175,7 @@ menus:
         title: '&aBiome'
         lore: 'Click to set the biome.'
         items:
-          # '     Biome      ;  Material ;   Item-Title   '
-          # 'minecraft:plains;GRASS_BLOCK;Minecraft Plains'
-          - 'minecraft:plains;GRASS_BLOCK;Minecraft Plains'
-          - 'minecraft:swamp;MUD;Minecraft Swamp'
+          forest: 'DIAMOND_BLOCK'
         next_page:
           title: '&6Next Page'
           lore: 'Click to go to the next page.'
